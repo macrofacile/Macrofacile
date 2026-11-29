@@ -1,6 +1,6 @@
 # Bruitages + musique (composée, libre de droits) pour le reel LA CROISSANCE, 36 s
 import numpy as np, wave
-SR=44100; D=45.0; N=int(SR*D); rng=np.random.default_rng(11)
+SR=44100; D=46.0; N=int(SR*D); rng=np.random.default_rng(11)
 def env(n,a=0.005,r=0.2):
     t=np.arange(n)/SR; return np.minimum(1,t/a)*np.exp(-t/r)
 def add(buf,sig,t0,g=1.0):
@@ -21,10 +21,12 @@ def vroom(dur):
     x=np.convolve(x,np.ones(40)/40,'same');return x*np.sin(np.pi*t/dur)**1.5*.8
 def ding(): return tone(1568,1.2,.002,.5,(1,2,3))+tone(2093,1.2,.002,.4)*.5
 sfx=np.zeros(N)
-for t in [5.2,13.4,22.0,31.0,39.0]: add(sfx,whoosh(),t-.1,.6)
-for t in [0.2,0.9, 5.8,8.0,9.4, 14.2,15.8,17.4, 22.6,25.2,27.6, 31.6,33.6,35.0, 39.0,39.7,40.1,40.5]: add(sfx,pop(),t,.5)
-for t in [0.9,2.4,6.0,10.0,14.4,18.0,23.0,26.4,31.8,35.4,41.0]: add(sfx,blip(),t,.28)
-add(sfx,rise(1.0),17.4,.6); add(sfx,ding(),22.6,.4); add(sfx,rise(0.8),32.2,.5); add(sfx,ding(),40.5,.45)
+for t in [5.2,13.4,23.0,32.0,40.0]: add(sfx,whoosh(),t-.1,.6)
+for t in [0.2,0.9, 6.4,7.4, 14.0,17.0,20.0, 23.6,24.0,27.6, 32.6,35.8, 40.0,40.7,41.1,41.5]: add(sfx,pop(),t,.5)
+for t in [0.9,2.4,6.4,10.0,14.4,17.4,20.4,25.0,28.4,33.4,36.4,42.0]: add(sfx,blip(),t,.28)
+add(sfx,rise(2.4),24.6,.5); add(sfx,ding(),27.6,.3)
+for k in range(14): add(sfx,tone(1800,.04,.001,.015),33.2+k*0.16,.2)
+add(sfx,ding(),35.8,.45); add(sfx,ding(),41.5,.45)
 # musique 6 : calypso steel drum, 116 bpm, Do majeur, C-F-G-C / Am-F-G-C
 bpm=116; beat=60/bpm; bar=4*beat; mus=np.zeros(N)
 def steel(f,dur):
