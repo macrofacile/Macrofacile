@@ -273,15 +273,15 @@ SLIDER = '''<svg width="{w}" viewBox="0 0 420 230" fill="none" stroke="#121212" 
 <g transform="translate(290 120)"><path d="M-22 0 V-22 a22 22 0 0 1 44 0 V0" stroke-width="8"/><rect x="-36" y="0" width="72" height="60" rx="12" fill="#FFD166"/><circle cx="0" cy="26" r="7" fill="#121212"/><path d="M0 30 V44" stroke-width="6"/></g>
 <text x="290" y="216" text-anchor="middle" font-family="F" font-weight="700" font-size="22" fill="#121212" stroke="none">bloqué !</text></svg>'''
 
-GAUGE2 = '''<svg width="{w}" viewBox="0 -30 400 260" fill="none" stroke="#121212" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+GAUGE2 = '''<svg width="{w}" viewBox="0 -30 400 300" fill="none" stroke="#121212" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
 <path d="M40 200 A160 160 0 0 1 120 61" stroke="#5B8DEF" stroke-width="34"/>
 <path d="M120 61 A160 160 0 0 1 280 61" stroke="#7FDDB5" stroke-width="34"/>
 <path d="M280 61 A160 160 0 0 1 360 200" stroke="#FF6B6B" stroke-width="34"/>
 <path d="M22 200 A178 178 0 0 1 378 200" stroke-width="5"/><path d="M58 200 A142 142 0 0 1 342 200" stroke-width="5"/>
 <path d="M200 200 L214 74" stroke-width="10"/><circle cx="200" cy="200" r="18" fill="#121212"/>
-<text x="62" y="226" text-anchor="middle" font-family="F" font-weight="700" font-size="20" fill="#121212" stroke="none">prix ↓</text>
+<text x="40" y="258" text-anchor="middle" font-family="F" font-weight="700" font-size="24" fill="#121212" stroke="none">prix ↓</text>
 <text x="200" y="-4" text-anchor="middle" font-family="F" font-weight="700" font-size="28" fill="#121212" stroke="none">2 %</text>
-<text x="338" y="226" text-anchor="middle" font-family="F" font-weight="700" font-size="20" fill="#121212" stroke="none">trop ↑</text></svg>'''
+<text x="360" y="258" text-anchor="middle" font-family="F" font-weight="700" font-size="24" fill="#121212" stroke="none">trop ↑</text></svg>'''
 
 # ---------- PARTIE 1 ----------
 F = lambda n, t=6: foot('PARTIE 1', n, t)
@@ -327,10 +327,9 @@ P['p2'] = [
 {down('Les magasins vendent moins','ils baissent encore leurs prix… et licencient',OP)}<div class="arrow">↓</div>
 {result('→ les prix baissent encore : le cercle vicieux')}</div>''', F(3)),
  slide(f'''<div class="tag">Pourquoi la BCE est coincée</div><div class="mid" style="gap:44px;margin:auto 0">
-{ill(SLIDER.format(w=520),0,0)}
+{ill(SLIDER.format(w=600),0,0)}
 <p class="big" style="font-size:50px">Elle ne peut pas descendre<br><span class="hl">ses taux sous 0 %</span></p>
-{row('etat','Son outil principal ne marche plus','elle ne peut plus relancer l\'économie en baissant ses taux',VP)}
-<p class="txt" style="font-size:36px">C'est ce qui s'est passé en <b>1929</b> :<br>les prix ont chuté pendant des années.</p></div>''', F(4)),
+{row('etat','Son outil principal ne marche plus','elle ne peut plus relancer l\'économie en baissant ses taux',VP)}</div>''', F(4)),
  slide(f'''<div class="tag">Les salaires ne baissent pas</div><div class="mid" style="gap:36px;margin:auto 0">
 {ill(SLIP.format(w=240),0,0)}
 {row('menage','Personne n\'accepte une baisse de salaire','même si les prix baissent',Y)}
