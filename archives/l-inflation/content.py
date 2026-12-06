@@ -191,7 +191,7 @@ P['p2'] = [
 {ill(THERMO.format(w=110),0,0)}
 <p class="big" style="font-size:52px">Le bon niveau,<br>c'est <span class="hl">environ 2 % par an</span></p>
 <p class="txt" style="font-size:38px">Trop d'inflation → ton salaire <b>achète moins</b>.<br>Des prix qui baissent → <b>l'économie se bloque</b>.</p>
-{nextpost('B','Pourquoi viser 2 % et pas plus ?').replace(f'Partie B/{NPARTS}','Bonus')}</div>''', F(6)),
+{nextpost('B','Pourquoi la BCE veut que les prix montent ?').replace(f'Partie B/{NPARTS}','Bonus')}</div>''', F(6)),
 ]
 
 # ---------- BONUS ----------
@@ -204,7 +204,7 @@ MELT = '''<svg width="{w}" viewBox="0 0 420 180" fill="none" stroke="#121212" st
 <text x="329" y="60" text-anchor="middle" font-family="F" font-weight="700" font-size="18" fill="#121212" stroke="none">dans 10 ans à 5 %</text></svg>'''
 F = lambda n, t=5: foot('', n, t, bonus=True)
 P['bonus'] = [
- cover(0, 'Pourquoi viser 2 %<br>et pas plus ?', dark=True).replace('white-space:nowrap">Pourquoi','white-space:normal;text-align:center">Pourquoi'),
+ cover(0, 'Pourquoi la BCE veut<br>que les prix montent ?', dark=True).replace('white-space:nowrap">Pourquoi','white-space:normal;text-align:center">Pourquoi'),
  slide(f'''<div class="tag">Un objectif, pas une limite</div><div class="mid" style="gap:40px;margin:auto 0">
 {ill(TARGET.format(w=240),0,0)}
 <p class="big" style="font-size:52px">La BCE <span class="hl">vise</span> 2 % par an</p>
