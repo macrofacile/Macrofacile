@@ -153,6 +153,16 @@ SLIDER = '''<svg width="{w}" viewBox="0 0 420 230" fill="none" stroke="#121212" 
 <g transform="translate(290 120)"><path d="M-22 0 V-22 a22 22 0 0 1 44 0 V0" stroke-width="8"/><rect x="-36" y="0" width="72" height="60" rx="12" fill="#FFD166"/><circle cx="0" cy="26" r="7" fill="#121212"/><path d="M0 30 V44" stroke-width="6"/></g>
 <text x="290" y="216" text-anchor="middle" font-family="F" font-weight="700" font-size="22" fill="#121212" stroke="none">bloqué !</text></svg>'''
 
+GAUGE2 = '''<svg width="{w}" viewBox="0 -30 400 260" fill="none" stroke="#121212" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M40 200 A160 160 0 0 1 120 61" stroke="#5B8DEF" stroke-width="34"/>
+<path d="M120 61 A160 160 0 0 1 280 61" stroke="#7FDDB5" stroke-width="34"/>
+<path d="M280 61 A160 160 0 0 1 360 200" stroke="#FF6B6B" stroke-width="34"/>
+<path d="M22 200 A178 178 0 0 1 378 200" stroke-width="5"/><path d="M58 200 A142 142 0 0 1 342 200" stroke-width="5"/>
+<path d="M200 200 L214 74" stroke-width="10"/><circle cx="200" cy="200" r="18" fill="#121212"/>
+<text x="62" y="226" text-anchor="middle" font-family="F" font-weight="700" font-size="20" fill="#121212" stroke="none">prix ↓</text>
+<text x="200" y="-4" text-anchor="middle" font-family="F" font-weight="700" font-size="28" fill="#121212" stroke="none">2 %</text>
+<text x="338" y="226" text-anchor="middle" font-family="F" font-weight="700" font-size="20" fill="#121212" stroke="none">trop ↑</text></svg>'''
+
 # ---------- PARTIE 1 ----------
 F = lambda n, t=6: foot('PARTIE 1', n, t)
 P['p1'] = [
@@ -207,7 +217,7 @@ P['p2'] = [
 {row('usine','Alors les entreprises font autrement','elles embauchent moins, voire licencient',OP)}
 {result('→ c\'est pour ça que la déflation fait mal à l\'emploi')}</div>''', F(5)),
  slide(f'''<div class="tag">À retenir</div><div class="mid" style="gap:64px;margin:auto 0">
-{ill(THERMO.format(w=170),0,0)}
+{ill(GAUGE2.format(w=440),0,0)}
 <p class="big" style="font-size:60px">Le bon niveau,<br>c'est <span class="hl">environ 2 % par an</span></p>
 <p class="txt" style="font-size:44px;line-height:1.5">Trop d'inflation → ton salaire <b>achète moins</b>.<br>Des prix qui baissent → <b>l'économie se bloque</b>.</p>
 {nextpost('B','Pourquoi la BCE veut que les prix montent ?').replace(f'Partie B/{NPARTS}','Bonus')}</div>''', F(6)),
