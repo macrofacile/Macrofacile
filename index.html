@@ -632,7 +632,7 @@ function accueil(){
   state=null; setTab('accueil'); app.innerHTML='';
   const hero=el('section',{class:'center hero'},
     title('L’économie, ','sans prise de tête'),
-    el('p',{class:'lede'},'Macro facile explique les notions de l’économie avec des exemples du quotidien. Pas de jargon, pas d’équations : juste de quoi comprendre ce qu’on entend aux infos.'));
+    el('p',{class:'lede'},'Macro facile explique les notions de l’économie simplement.'));
   const card=(cls,ic,t,d,fn)=>{const b=el('button',{class:'acc-card '+cls,type:'button',onclick:fn});
     const ii=el('span',{class:'acc-ic'});ii.innerHTML=ic;
     b.append(ii,el('span',{class:'acc-t'},t),el('span',{class:'acc-d'},d),el('span',{class:'acc-go'},'Y aller →'));return b};
