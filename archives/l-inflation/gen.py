@@ -254,6 +254,25 @@ FLOOR = '''<svg width="{w}" viewBox="0 0 300 200" fill="none" stroke="#121212" s
 <path d="M150 20 V140 M126 116 L150 140 L174 116" stroke="#5B8DEF" stroke-width="11"/>
 <rect x="20" y="150" width="260" height="40" rx="10" fill="#121212"/><text x="150" y="179" text-anchor="middle" font-family="F" font-weight="700" font-size="24" fill="#FFD166" stroke="none">taux : 0 % plancher</text></svg>'''
 
+EXPECT = '''<svg width="{w}" viewBox="0 0 440 220" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="80" cy="140" r="28" fill="#FFE0B8"/><path d="M36 216 c0-60 88-60 88 0" fill="#CDE6FF"/>
+<circle cx="132" cy="96" r="8" fill="#fff"/><circle cx="156" cy="72" r="12" fill="#fff"/>
+<path d="M180 70 c-10-40 40-60 70-40 c20-30 80-20 90 10 c40 0 60 50 20 70 c10 40-50 60-80 40 c-30 30-90 20-90-10 c-30 0-40-50-10-70 Z" fill="#fff"/>
+<g transform="rotate(-8 270 80)"><path d="M214 70 L238 50 H312 V100 H238 Z" fill="#FFD166"/><circle cx="234" cy="75" r="6" fill="#fff"/>
+<text x="276" y="84" text-anchor="middle" font-family="F" font-weight="700" font-size="24" fill="#121212" stroke="none">prix</text></g>
+<path d="M346 110 V50 M330 66 L346 50 L362 66" stroke="#FF6B6B" stroke-width="10"/></svg>'''
+
+SLIDER = '''<svg width="{w}" viewBox="0 0 420 230" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="150" y="14" width="56" height="196" rx="28" fill="#fff"/>
+<text x="120" y="40" text-anchor="end" font-family="F" font-weight="700" font-size="22" fill="#121212" stroke="none">4 %</text>
+<text x="120" y="96" text-anchor="end" font-family="F" font-weight="700" font-size="22" fill="#121212" stroke="none">2 %</text>
+<text x="120" y="190" text-anchor="end" font-family="F" font-weight="700" font-size="26" fill="#121212" stroke="none">0 %</text>
+<path d="M134 34 H146 M134 90 H146 M134 184 H146" stroke-width="5"/>
+<rect x="138" y="164" width="80" height="40" rx="12" fill="#5B8DEF"/>
+<text x="178" y="192" text-anchor="middle" font-family="F" font-weight="700" font-size="18" fill="#fff" stroke="none">taux</text>
+<g transform="translate(290 120)"><path d="M-22 0 V-22 a22 22 0 0 1 44 0 V0" stroke-width="8"/><rect x="-36" y="0" width="72" height="60" rx="12" fill="#FFD166"/><circle cx="0" cy="26" r="7" fill="#121212"/><path d="M0 30 V44" stroke-width="6"/></g>
+<text x="290" y="216" text-anchor="middle" font-family="F" font-weight="700" font-size="22" fill="#121212" stroke="none">bloqué !</text></svg>'''
+
 # ---------- PARTIE 1 ----------
 F = lambda n, t=6: foot('PARTIE 1', n, t)
 P['p1'] = [
@@ -268,7 +287,7 @@ P['p1'] = [
 {row('menage','Tout le monde veut acheter','les magasins n\'arrivent plus à suivre → ils montent leurs prix',BP)}
 {row('usine','Les coûts augmentent','pétrole, matières premières, salaires…',OP)}
 {result('→ trop de demande ou des coûts plus chers')}</div>''', F(3)),
- slide(f'''<div class="tag">On ne peut pas tout avoir</div><div class="mid" style="gap:34px;margin:auto 0">
+ slide(f'''<div class="tag">On ne peut pas tout avoir</div><div class="mid" style="gap:60px;margin:auto 0">
 {ill(SEESAW.format(w=600),0,0)}
 <p class="big" style="font-size:50px">Quand le chômage baisse,<br><span class="hl">les prix ont tendance à monter</span></p>
 {row('menage','Les entreprises se battent pour recruter','elles augmentent les salaires… puis leurs prix',VP)}</div>''', F(4)),
@@ -278,7 +297,7 @@ P['p1'] = [
 {down('On achète moins, les prix se calment','mais un peu plus de chômage, pendant un temps',VP)}
 {result('→ calmer les prix a un prix : l\'emploi')}</div>''', F(5)),
  slide(f'''<div class="tag">Ce que tout le monde attend</div><div class="mid" style="gap:36px;margin:auto 0">
-{ill(SPIRAL.format(w=300),0,0)}
+{ill(EXPECT.format(w=600),0,0)}
 <p class="big" style="font-size:50px">Si tout le monde <span class="hl">s'attend</span><br>à ce que les prix montent…</p>
 <p class="txt" style="font-size:38px">les salariés demandent plus, les magasins<br>montent leurs prix… <b>et ça arrive vraiment.</b></p>
 {nextpost(2,'Et si les prix baissent ?')}</div>''', F(6)),
@@ -297,8 +316,8 @@ P['p2'] = [
 {down('Emma attend pour acheter','« le mois prochain, ce sera moins cher »',BP)}<div class="arrow">↓</div>
 {down('Les magasins vendent moins','ils baissent encore leurs prix… et licencient',OP)}<div class="arrow">↓</div>
 {result('→ les prix baissent encore : le cercle vicieux')}</div>''', F(3)),
- slide(f'''<div class="tag">Pourquoi la BCE est coincée</div><div class="mid" style="gap:36px;margin:auto 0">
-{ill(FLOOR.format(w=340),0,0)}
+ slide(f'''<div class="tag">Pourquoi la BCE est coincée</div><div class="mid" style="gap:44px;margin:auto 0">
+{ill(SLIDER.format(w=520),0,0)}
 <p class="big" style="font-size:50px">Elle ne peut pas descendre<br><span class="hl">ses taux sous 0 %</span></p>
 {row('etat','Son outil principal ne marche plus','elle ne peut plus relancer l\'économie en baissant ses taux',VP)}
 <p class="txt" style="font-size:36px">C'est ce qui s'est passé en <b>1929</b> :<br>les prix ont chuté pendant des années.</p></div>''', F(4)),
@@ -307,10 +326,10 @@ P['p2'] = [
 {row('menage','Personne n\'accepte une baisse de salaire','même si les prix baissent',Y)}
 {row('usine','Alors les entreprises font autrement','elles embauchent moins, voire licencient',OP)}
 {result('→ c\'est pour ça que la déflation fait mal à l\'emploi')}</div>''', F(5)),
- slide(f'''<div class="tag">À retenir</div><div class="mid" style="gap:44px;margin:auto 0">
-{ill(THERMO.format(w=110),0,0)}
-<p class="big" style="font-size:52px">Le bon niveau,<br>c'est <span class="hl">environ 2 % par an</span></p>
-<p class="txt" style="font-size:38px">Trop d'inflation → ton salaire <b>achète moins</b>.<br>Des prix qui baissent → <b>l'économie se bloque</b>.</p>
+ slide(f'''<div class="tag">À retenir</div><div class="mid" style="gap:64px;margin:auto 0">
+{ill(THERMO.format(w=170),0,0)}
+<p class="big" style="font-size:60px">Le bon niveau,<br>c'est <span class="hl">environ 2 % par an</span></p>
+<p class="txt" style="font-size:44px;line-height:1.5">Trop d'inflation → ton salaire <b>achète moins</b>.<br>Des prix qui baissent → <b>l'économie se bloque</b>.</p>
 {nextpost('B','Pourquoi la BCE veut que les prix montent ?').replace(f'Partie B/{NPARTS}','Bonus')}</div>''', F(6)),
 ]
 
