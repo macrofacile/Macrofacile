@@ -166,8 +166,9 @@ COINS = ('<svg width="{w}" viewBox="0 0 600 150" fill="none" stroke="#121212" st
 F = lambda n, t=6: foot('PARTIE 1', n, t)
 P['p1'] = [
  cover(1, "C'est quoi, le PIB ?"),
- slide(f'''<div class="tag">Le PIB, en une phrase</div><div class="mid" style="gap:34px;margin:auto 0">
+ slide(f'''<div class="tag">Le PIB, en une phrase</div><div class="mid" style="gap:28px;margin:auto 0">
 {bg2(CAR.format(w=300), PLATE.format(w=260))}
+<p class="txt" style="font-size:38px">PIB = <b>Produit Intérieur Brut</b></p>
 <p class="big" style="font-size:52px">La valeur de <span class="hl">tout ce qu'on produit</span><br>en France en 1 an</p>
 {row('carton','Des biens','une voiture, une baguette…',OP)}
 {row('menage','Des services','un resto, une coupe de cheveux…',GP)}
