@@ -224,9 +224,11 @@ MONEYUP = '<svg width="{w}" viewBox="0 0 300 170" fill="none" stroke="#121212" s
 BAGUETTE = '''<svg width="{w}" viewBox="0 0 360 150" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
 <g transform="rotate(-10 150 80)"><path d="M30 90 C30 60 260 40 280 60 C300 80 70 120 40 112 C32 110 30 100 30 90 Z" fill="#F4C27A"/><path d="M90 76 L110 92 M140 68 L160 84 M190 62 L210 78" stroke-width="5"/></g>
 <g transform="rotate(8 300 50)"><rect x="252" y="20" width="96" height="48" rx="10" fill="#fff"/><text x="300" y="53" text-anchor="middle" font-family="F" font-weight="700" font-size="24" fill="#121212" stroke="none">1,25 €</text></g></svg>'''
-CART = '''<svg width="{w}" viewBox="0 0 300 170" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-<path d="M10 20 H40 L66 120 H220 L246 50 H54" fill="#fff"/><rect x="80" y="30" width="34" height="34" rx="6" fill="#FF9E9E"/><rect x="122" y="22" width="30" height="42" rx="6" fill="#7FDDB5"/><circle cx="182" cy="44" r="18" fill="#FFD166"/>
-<circle cx="90" cy="146" r="14" fill="#fff"/><circle cx="196" cy="146" r="14" fill="#fff"/><path d="M262 120 V40 M244 58 L262 40 L280 58" stroke="#FF6B6B" stroke-width="10"/></svg>'''
+CART = '''<svg width="{w}" viewBox="0 0 330 170" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<rect x="78" y="22" width="34" height="40" rx="6" fill="#FF9E9E"/><rect x="120" y="14" width="30" height="48" rx="6" fill="#7FDDB5"/><circle cx="182" cy="40" r="20" fill="#FFD166"/>
+<path d="M10 22 H36 L48 56"/><path d="M48 56 H252 L228 122 H66 Z" fill="#fff"/><path d="M66 122 L60 136 H220"/>
+<circle cx="88" cy="150" r="13" fill="#fff"/><circle cx="198" cy="150" r="13" fill="#fff"/>
+<path d="M286 132 V78 H268 L296 40 L324 78 H306 V132 Z" fill="#FF6B6B"/></svg>'''
 MARGIN = '''<svg width="{w}" viewBox="0 0 420 160" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
 <rect x="30" y="100" width="120" height="50" rx="8" fill="#CDE6FF"/><rect x="30" y="20" width="120" height="80" rx="8" fill="#FF9E9E"/>
 <text x="90" y="66" text-anchor="middle" font-family="F" font-weight="700" font-size="20" fill="#121212" stroke="none">marge</text><text x="90" y="132" text-anchor="middle" font-family="F" font-weight="700" font-size="20" fill="#121212" stroke="none">coûts</text>
@@ -258,9 +260,9 @@ EXPECT = '''<svg width="{w}" viewBox="0 0 440 220" fill="none" stroke="#121212" 
 <circle cx="80" cy="140" r="28" fill="#FFE0B8"/><path d="M36 216 c0-60 88-60 88 0" fill="#CDE6FF"/>
 <circle cx="132" cy="96" r="8" fill="#fff"/><circle cx="156" cy="72" r="12" fill="#fff"/>
 <path d="M180 70 c-10-40 40-60 70-40 c20-30 80-20 90 10 c40 0 60 50 20 70 c10 40-50 60-80 40 c-30 30-90 20-90-10 c-30 0-40-50-10-70 Z" fill="#fff"/>
-<g transform="rotate(-8 270 80)"><path d="M214 70 L238 50 H312 V100 H238 Z" fill="#FFB870"/><circle cx="234" cy="75" r="6" fill="#fff"/>
+<g transform="translate(-16 2) rotate(-8 270 80)"><path d="M214 70 L238 50 H312 V100 H238 Z" fill="#FFB870"/><circle cx="234" cy="75" r="6" fill="#fff"/>
 <text x="276" y="84" text-anchor="middle" font-family="F" font-weight="700" font-size="24" fill="#121212" stroke="none">prix</text></g>
-<path d="M346 110 V50 M330 66 L346 50 L362 66" stroke="#FF6B6B" stroke-width="10"/></svg>'''
+<path d="M314 108 V82 H300 L322 52 L344 82 H330 V108 Z" fill="#FF6B6B" stroke-width="6"/></svg>'''
 
 SLIDER = '''<svg width="{w}" viewBox="0 0 420 230" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
 <rect x="150" y="14" width="56" height="196" rx="28" fill="#fff"/>
