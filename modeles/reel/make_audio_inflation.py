@@ -22,11 +22,11 @@ def vroom(dur):
 def ding(): return tone(1568,1.2,.002,.5,(1,2,3))+tone(2093,1.2,.002,.4)*.5
 sfx=np.zeros(N)
 for t in [5.2,13.4,22.4,31.4,40.4]: add(sfx,whoosh(),t-.1,.6)
-for t in [0.2,0.9, 5.8,6.0,9.8, 14.0,14.8,15.05,15.3,15.55,15.8,18.4, 23.0,27.0, 32.0,34.6, 40.4,41.1,41.5,41.9]: add(sfx,pop(),t,.45)
+for t in [0.2,0.9, 5.8,6.0,9.8, 14.0,14.8,15.05,15.3,15.55,15.8,18.4, 23.0,27.0, 32.0,32.4,36.2, 40.4,41.1,41.5,41.9]: add(sfx,pop(),t,.45)
 for t in [0.9,2.4,7.4,10.2,15.0,18.0,23.6,27.6,32.6,36.4,42.4]: add(sfx,blip(),t,.26)
 add(sfx,rise(2.4),7.2,.5); add(sfx,ding(),9.8,.35)
 n_=int(.5*SR);t_=np.arange(n_)/SR;add(sfx,np.sin(2*np.pi*np.cumsum(np.linspace(700,200,n_))/SR)*np.minimum(1,t_/.02)*np.minimum(1,(.5-t_)/.05)*.4,17.6,.6)
-add(sfx,rise(1.6),32.2,.45); add(sfx,ding(),33.8,.4); add(sfx,ding(),41.9,.45)
+n2=int(2.4*SR);t2=np.arange(n2)/SR;add(sfx,np.sin(2*np.pi*np.cumsum(np.linspace(800,300,n2))/SR)*np.minimum(1,t2/.05)*np.minimum(1,(2.4-t2)/.1)*.3,33.4,.5); add(sfx,ding(),36.2,.35); add(sfx,ding(),41.9,.45)
 # musique 7 : funk joyeux, 108 bpm, Mi mineur dorien -> E9 / A7, basse slap + clavinet + claps + charley
 bpm=108; beat=60/bpm; bar=4*beat; mus=np.zeros(N)
 def slap(f,dur):
