@@ -1,10 +1,11 @@
 @font-face{font-family:F;src:url(../Fredoka.ttf);font-weight:300 700}*{margin:0;box-sizing:border-box}
 body{width:1080px;height:1350px;overflow:hidden;font-family:F}
-.s{position:relative;width:1080px;height:1350px;background:#FFD166;color:#121212;overflow:hidden}
-.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(18,18,18,.06) 3px,transparent 3px),linear-gradient(90deg,rgba(18,18,18,.06) 3px,transparent 3px);background-size:60px 60px}
-.bub{position:absolute;background:#fff;border:6px solid #121212;border-radius:44px;box-shadow:8px 12px 0 #121212;padding:22px 36px 28px;font-weight:600;font-size:40px;line-height:1.15}
-.bub.l{border-bottom-left-radius:8px}.bub.r{border-bottom-right-radius:8px}
-.logo{position:absolute;left:64px;top:60px;width:200px;transform:rotate(-4deg)}
-.opt{display:flex;align-items:center;gap:30px;background:#fff;border:6px solid #121212;border-radius:36px;box-shadow:8px 12px 0 #121212;padding:28px 36px}
-.ic{flex:none;width:104px;height:104px;border-radius:28px;border:5px solid #121212;display:flex;align-items:center;justify-content:center}
-.opt b{display:block;font-size:50px;line-height:1.1}.opt span{display:block;font-size:34px;font-weight:500;margin-top:6px;color:#333}
+.s{position:relative;width:1080px;height:1350px;background:#F7F4EC;color:#121212;overflow:hidden;padding:0 110px}
+.logo{position:absolute;left:110px;top:90px;width:190px}
+.bar{width:120px;height:10px;border-radius:5px;background:#FFD166}
+.h{font-weight:700;line-height:1.05}
+.opt{display:flex;align-items:center;gap:34px;padding:40px 0;border-top:3px solid #DDD6C6}
+.opt:last-child{border-bottom:3px solid #DDD6C6}
+.ic{flex:none;width:96px;height:96px;border-radius:50%;background:#121212;display:flex;align-items:center;justify-content:center}
+.opt b{display:block;font-size:50px;line-height:1.1;font-weight:600}.opt span{display:block;font-size:36px;color:#6B6B6B;margin-top:6px}
+.foot{position:absolute;left:110px;right:110px;bottom:90px;display:flex;justify-content:space-between;font-size:32px;color:#6B6B6B;font-weight:500}
