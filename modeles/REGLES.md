@@ -56,6 +56,10 @@ Fiche de référence pour continuer le projet dans une nouvelle conversation.
 - Bien remplir la slide (pas de grand vide en bas), aérer entre le titre et les blocs.
 - **Pas d'emoji** sur le site. (Dans les légendes Insta, oui.)
 
+## Couverture des reels
+
+- Écran « On va voir ça ensemble ! » (vers 3,6 s), avec **contour noir** (cadre titre, pilule « C'est quoi ? », bulle du prof) + ombre en biais, comme les slides.
+
 ## Légendes Insta
 
 - Titre « LE THÈME · Partie n/4 », 2-3 lignes d'accroche, flèches →, « Swipe… 👉 », « Quiz et lexique gratuits sur macrofacile.fr ».
