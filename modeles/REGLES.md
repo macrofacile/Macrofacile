@@ -101,3 +101,4 @@ Fiche de référence pour continuer le projet dans une nouvelle conversation.
 - Site : TOUS les quiz de thème gardent "featured": true (grandes cartes de couleur, le plus récent en premier). Ne jamais les repasser à false. Titres de quiz sur une seule ligne.
 - Quiz : réponses de longueur équivalente (la bonne ne doit pas être la plus longue). L'ordre des réponses est mélangé à chaque partie (fonction shufQ).
 - Thème LES SALAIRES : fond corail #FFC2B4, bonus SMIC. Musique : calypso steel drum 116 bpm.
+- Thème L'INFLATION : fond citron #F6E27A. Sur fond jaune, le jaune des surlignages/pastilles passe en BLANC (Y='#FFFFFF') et les dessins jaunes en orange.

@@ -4,7 +4,7 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else 'slides'
 os.makedirs(OUT, exist_ok=True)
 THEME='L\'INFLATION'
 NPARTS=2
-K = '#121212'; Y = '#FFD166'; GP = '#BDEFC9'; RP = '#FFC9C9'; VP = '#DCD3FF'; BP = '#CDE6FF'; OP = '#FFE0B8'
+K = '#121212'; Y = '#FFFFFF'; GP = '#BDEFC9'; RP = '#FFC9C9'; VP = '#DCD3FF'; BP = '#CDE6FF'; OP = '#FFE0B8'
 
 CSS = f"""@font-face{{font-family:F;src:url(../Fredoka.ttf);font-weight:300 700}}
 html,body{{margin:0}}

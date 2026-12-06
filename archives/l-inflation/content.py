@@ -118,7 +118,7 @@ THERMO = '''<svg width="{w}" viewBox="0 0 160 260" fill="none" stroke="#121212" 
 <path d="M60 30 a20 20 0 0 1 40 0 V170 a36 36 0 1 1 -40 0 Z" fill="#fff"/><path d="M80 60 V190" stroke="#FF6B6B" stroke-width="18"/><circle cx="80" cy="200" r="26" fill="#FF6B6B"/>
 <path d="M108 60 H124 M108 90 H120 M108 120 H124 M108 150 H120" stroke-width="5"/></svg>'''
 SEESAW = '''<svg width="{w}" viewBox="0 0 420 200" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
-<path d="M180 190 L210 140 L240 190 Z" fill="#FFD166"/><path d="M10 190 H410"/>
+<path d="M180 190 L210 140 L240 190 Z" fill="#FFB870"/><path d="M10 190 H410"/>
 <g transform="rotate(-14 210 140)"><rect x="30" y="130" width="360" height="14" rx="6" fill="#fff"/>
 <rect x="44" y="64" width="130" height="62" rx="12" fill="#BDEFC9"/><text x="109" y="104" text-anchor="middle" font-family="F" font-weight="700" font-size="24" fill="#121212" stroke="none">chômage ↓</text>
 <rect x="246" y="64" width="130" height="62" rx="12" fill="#FF9E9E"/><text x="311" y="104" text-anchor="middle" font-family="F" font-weight="700" font-size="24" fill="#121212" stroke="none">prix ↑</text></g></svg>'''
@@ -129,7 +129,7 @@ WAIT = '''<svg width="{w}" viewBox="0 0 360 170" fill="none" stroke="#121212" st
 <circle cx="70" cy="56" r="26" fill="#FFE0B8"/><path d="M30 166 c0-56 80-56 80 0" fill="#CDE6FF"/>
 <rect x="140" y="20" width="200" height="72" rx="18" fill="#fff"/><path d="M160 92 L148 112 L180 92" fill="#fff"/>
 <text x="240" y="66" text-anchor="middle" font-family="F" font-weight="700" font-size="26" fill="#121212" stroke="none">j'attends…</text>
-<rect x="190" y="112" width="120" height="50" rx="10" fill="#FFD166"/><text x="250" y="145" text-anchor="middle" font-family="F" font-weight="700" font-size="22" fill="#121212" stroke="none">-10 % ?</text></svg>'''
+<rect x="190" y="112" width="120" height="50" rx="10" fill="#FFB870"/><text x="250" y="145" text-anchor="middle" font-family="F" font-weight="700" font-size="22" fill="#121212" stroke="none">-10 % ?</text></svg>'''
 FLOOR = '''<svg width="{w}" viewBox="0 0 300 200" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
 <path d="M150 20 V140 M126 116 L150 140 L174 116" stroke="#5B8DEF" stroke-width="11"/>
 <rect x="20" y="150" width="260" height="40" rx="10" fill="#121212"/><text x="150" y="179" text-anchor="middle" font-family="F" font-weight="700" font-size="24" fill="#FFD166" stroke="none">taux : 0 % plancher</text></svg>'''
@@ -138,7 +138,7 @@ EXPECT = '''<svg width="{w}" viewBox="0 0 440 220" fill="none" stroke="#121212" 
 <circle cx="80" cy="140" r="28" fill="#FFE0B8"/><path d="M36 216 c0-60 88-60 88 0" fill="#CDE6FF"/>
 <circle cx="132" cy="96" r="8" fill="#fff"/><circle cx="156" cy="72" r="12" fill="#fff"/>
 <path d="M180 70 c-10-40 40-60 70-40 c20-30 80-20 90 10 c40 0 60 50 20 70 c10 40-50 60-80 40 c-30 30-90 20-90-10 c-30 0-40-50-10-70 Z" fill="#fff"/>
-<g transform="rotate(-8 270 80)"><path d="M214 70 L238 50 H312 V100 H238 Z" fill="#FFD166"/><circle cx="234" cy="75" r="6" fill="#fff"/>
+<g transform="rotate(-8 270 80)"><path d="M214 70 L238 50 H312 V100 H238 Z" fill="#FFB870"/><circle cx="234" cy="75" r="6" fill="#fff"/>
 <text x="276" y="84" text-anchor="middle" font-family="F" font-weight="700" font-size="24" fill="#121212" stroke="none">prix</text></g>
 <path d="M346 110 V50 M330 66 L346 50 L362 66" stroke="#FF6B6B" stroke-width="10"/></svg>'''
 
@@ -150,7 +150,7 @@ SLIDER = '''<svg width="{w}" viewBox="0 0 420 230" fill="none" stroke="#121212" 
 <path d="M134 34 H146 M134 90 H146 M134 184 H146" stroke-width="5"/>
 <rect x="138" y="164" width="80" height="40" rx="12" fill="#5B8DEF"/>
 <text x="178" y="192" text-anchor="middle" font-family="F" font-weight="700" font-size="18" fill="#fff" stroke="none">taux</text>
-<g transform="translate(290 120)"><path d="M-22 0 V-22 a22 22 0 0 1 44 0 V0" stroke-width="8"/><rect x="-36" y="0" width="72" height="60" rx="12" fill="#FFD166"/><circle cx="0" cy="26" r="7" fill="#121212"/><path d="M0 30 V44" stroke-width="6"/></g>
+<g transform="translate(290 120)"><path d="M-22 0 V-22 a22 22 0 0 1 44 0 V0" stroke-width="8"/><rect x="-36" y="0" width="72" height="60" rx="12" fill="#FFB870"/><circle cx="0" cy="26" r="7" fill="#121212"/><path d="M0 30 V44" stroke-width="6"/></g>
 <text x="290" y="216" text-anchor="middle" font-family="F" font-weight="700" font-size="22" fill="#121212" stroke="none">bloqué !</text></svg>'''
 
 GAUGE2 = '''<svg width="{w}" viewBox="0 -30 400 300" fill="none" stroke="#121212" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
@@ -224,7 +224,7 @@ P['p2'] = [
 
 # ---------- BONUS ----------
 TARGET = '''<svg width="{w}" viewBox="0 0 220 220" fill="none" stroke="#121212" stroke-width="7"><circle cx="110" cy="110" r="96" fill="#FF6B6B"/><circle cx="110" cy="110" r="68" fill="#fff"/><circle cx="110" cy="110" r="40" fill="#FF6B6B"/>
-<circle cx="110" cy="110" r="34" fill="#FFD166"/><text x="110" y="122" text-anchor="middle" font-family="F" font-weight="700" font-size="32" fill="#121212" stroke="none">2 %</text></svg>'''
+<circle cx="110" cy="110" r="34" fill="#fff"/><text x="110" y="122" text-anchor="middle" font-family="F" font-weight="700" font-size="32" fill="#121212" stroke="none">2 %</text></svg>'''
 MELT = '''<svg width="{w}" viewBox="0 0 420 180" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
 <rect x="20" y="40" width="150" height="110" rx="14" fill="#7FDDB5"/><text x="95" y="104" text-anchor="middle" font-family="F" font-weight="700" font-size="30" fill="#121212" stroke="none">1 000 €</text>
 <path d="M190 95 H234 M220 81 L234 95 L220 109" stroke-width="7"/>
