@@ -197,10 +197,10 @@ P['p1'] = [
 F = lambda n, t=6: foot('PARTIE 2', n, t)
 P['p2'] = [
  cover(2, 'Et si les prix baissent ?'),
- slide(f'''<div class="tag">La déflation</div><div class="mid" style="gap:40px;margin:auto 0">
-{ill(DOWNCHART.format(w=520),0,0)}
-<p class="big" style="font-size:52px">Des prix qui baissent…<br><span class="hl">bonne nouvelle ?</span></p>
-<p class="txt" style="font-size:42px">Pas vraiment.<br><b>Ça peut devenir un piège.</b></p></div>''', F(2)),
+ slide(f'''<div class="tag">La déflation</div><div class="mid" style="gap:70px;margin:auto 0">
+{ill(DOWNCHART.format(w=680),0,0)}
+<p class="big" style="font-size:62px">Des prix qui baissent…<br><span class="hl">bonne nouvelle ?</span></p>
+<p class="txt" style="font-size:50px;line-height:1.4">Pas vraiment.<br><b>Ça peut devenir un piège.</b></p></div>''', F(2)),
  slide(f'''<div class="tag">Le piège</div><div class="mid" style="gap:22px;margin:auto 0">
 {ill(WAIT.format(w=420),0,0)}
 {down('Emma attend pour acheter','« le mois prochain, ce sera moins cher »',BP)}<div class="arrow">↓</div>
@@ -239,7 +239,7 @@ P['bonus'] = [
 {row('etat','Pour tous les pays de l\'euro','la France ne le choisit pas seule',BP)}
 {row('up','Ça peut dépasser','en 2022, les prix ont monté de plus de 5 %',OP)}</div>''', F(2)),
  slide(f'''<div class="tag">Plus d'inflation = plus riche ?</div><div class="mid" style="gap:36px;margin:auto 0">
-<p class="big" style="font-size:96px"><span class="hl">Non !</span></p>
+{ill(CART.format(w=300),0,0)}
 {upr('Emma : salaire +5 %','2 000 € → 2 100 €',GP).replace('#FF6B6B','#7FDDB5')}
 {upr('Ses courses : +5 %','100 € → 105 €',OP)}
 {result('→ elle achète exactement pareil qu\'avant')}
