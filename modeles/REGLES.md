@@ -59,6 +59,8 @@ Fiche de référence pour continuer le projet dans une nouvelle conversation.
 ## Légendes Insta
 
 - Titre « LE THÈME · Partie n/4 », 2-3 lignes d'accroche, flèches →, « Swipe… 👉 », « Quiz et lexique gratuits sur macrofacile.fr ».
+- Lignes vides : mettre le caractère invisible « ⠀ » (U+2800) sur chaque ligne vide, sinon Instagram (surtout sur PC) les supprime.
+- Sauter une ligne : après le titre, après la question d'accroche (avant les flèches), après les flèches, entre « Swipe… / La suite… 👉 » et la ligne du quiz, avant les hashtags.
 - Hashtags adaptés au thème (pas #PIB si ce n'est plus le PIB) : #économie #macroéconomie #apprendre #finance + 1 mot du thème.
 
 ## Publication
