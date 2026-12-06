@@ -389,3 +389,7 @@ print('ok')
 import glob as _g
 for _f in _g.glob(f'{OUT}/*.html'):
     _h=open(_f).read().replace('color:#FFFFFF','color:#FFD166');open(_f,'w').write(_h)
+# couvertures : pastille Partie et sticker BONUS en jaune comme les autres thèmes
+for _f in _g.glob(f'{OUT}/*-1.html'):
+    _h=open(_f).read().replace('background:#FFFFFF;color:#121212;border:5px solid #121212;','background:#FFD166;color:#121212;border:5px solid #121212;').replace('background:#FFFFFF;border:5px solid #121212;','background:#FFD166;border:5px solid #121212;')
+    open(_f,'w').write(_h)
