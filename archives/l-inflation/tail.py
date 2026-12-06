@@ -7,3 +7,8 @@ for k, lst in P.items():
     for i, h in enumerate(lst, 1):
         open(f'{OUT}/{k}-{i}.html', 'w').write(_contour(f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{h}{FITJS}</body></html>'))
 print('ok')
+
+# YFIX : sur fond jaune, textes jaunes des blocs noirs restent jaunes
+import glob as _g
+for _f in _g.glob(f'{OUT}/*.html'):
+    _h=open(_f).read().replace('color:#FFFFFF','color:#FFD166');open(_f,'w').write(_h)
