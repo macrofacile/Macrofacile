@@ -375,27 +375,35 @@ P['p2'] = [
 ]
 
 # ---------- BONUS ----------
-F = lambda n, t=5: foot('', n, t, bonus=True)
+F = lambda n, t=6: foot('', n, t, bonus=True)
 P['bonus'] = [
  cover(0, 'Pourquoi un billet<br>vaut 20 € ?', dark=True).replace('white-space:nowrap">Pourquoi','white-space:normal;text-align:center">Pourquoi'),
- slide(f'''<div class="tag">Imagine…</div><div class="mid" style="gap:44px;margin:auto 0">
+ slide(f'''<div class="tag">Un billet, c'est du papier</div><div class="mid" style="gap:40px;margin:auto 0">
 {ill(BILL.format(w=380),0,0)}
-<p class="big" style="font-size:56px">Un billet de 20 €,<br>c'est juste… <span class="hl">du papier</span></p>
-<div class="card" style="text-align:center;font-size:38px;font-weight:500;gap:8px"><span>Il coûte quelques centimes à fabriquer.</span><b>Alors pourquoi tout le monde l'accepte ?</b></div></div>''', F(2)),
- slide(f'''<div class="tag">Avant</div><div class="mid" style="gap:44px;margin:auto 0">
+{row('usine','Le fabriquer coûte quelques centimes','du papier et de l\'encre'.replace(chr(92),'') if False else "du papier et de l'encre",BP)}
+{row('carton','Pourtant, il achète 20 € de courses','avec ce simple bout de papier',OP)}
+{result("→ alors d'où vient sa valeur ?")}</div>''', F(2)),
+ slide(f'''<div class="tag">Avant : de l'or</div><div class="mid" style="gap:40px;margin:auto 0">
 {ill(GOLD.format(w=340),0,0)}
-<p class="big" style="font-size:54px">Autrefois, la monnaie<br><span class="hl">valait son poids en métal</span></p>
-{row('euro','Des pièces en or ou en argent',"leur valeur, c'était le métal",OP)}
-{result("→ aujourd'hui, plus du tout")}</div>''', F(3)),
- slide(f'''<div class="tag">La réponse : la confiance</div><div class="mid" style="gap:36px;margin:auto 0">
+<p class="big" style="font-size:52px">Une pièce en or valait<br><span class="hl">l'or qu'elle contenait</span></p>
+{okrow('Avant',"la valeur était dans la pièce elle-même",GP,'ok')}
+{okrow("Aujourd'hui","un billet ne contient rien de précieux",RP,'no')}</div>''', F(3)),
+ slide(f'''<div class="tag">Aujourd'hui : la confiance</div><div class="mid" style="gap:18px;margin:auto 0">
+{row('menage','Emma accepte 20 € pour son travail',"parce qu'elle sait que le boulanger les acceptera",BP)}<div class="arrow">↓</div>
+{row('carton','Le boulanger les accepte',"parce qu'il sait que son fournisseur les acceptera",OP)}<div class="arrow">↓</div>
+{row('usine','Et ainsi de suite…','tout le monde l\'accepte'.replace(chr(92),'') if False else "tout le monde l'accepte",VP)}
+{result("→ tout le monde est d'accord")}</div>''', F(4)),
+ slide(f'''<div class="tag">Et si la confiance disparaît ?</div><div class="mid" style="gap:26px;margin:auto 0">
+{ill(BARROW.format(w=340),0,0)}
+<p class="big" style="font-size:48px">Zimbabwe, 2008</p>
+{upr('Les prix doublent chaque jour','il faut des brouettes de billets pour du pain',RP)}
+{down('Plus personne ne veut de la monnaie','les gens préfèrent le dollar américain',OP)}
+{result("→ sans confiance, il ne vaut plus rien")}</div>''', F(5)),
+ slide(f'''<div class="tag">À retenir</div><div class="mid" style="gap:40px;margin:auto 0">
 {ill(HAND.format(w=380),0,0)}
-<p class="big" style="font-size:48px">Tu acceptes un billet de 20 €…<br><span class="hl">parce que le boulanger l'acceptera aussi</span></p>
-{row('etat','La banque centrale','veille à ce que sa valeur reste stable',BP)}</div>''', F(4)),
- slide(f'''<div class="tag">Et sans confiance ?</div><div class="mid" style="gap:30px;margin:auto 0">
-{ill(BARROW.format(w=360),0,0)}
-<p class="big" style="font-size:52px">La monnaie <span class="hl">ne vaut plus rien</span></p>
-{row('monde','Le Zimbabwe, en 2008','les prix explosent, il faut des brouettes de billets',RP)}
-{quizblock}</div>''', F(5)),
+<p class="big" style="font-size:52px">Un billet vaut 20 €<br>parce que <span class="hl">tout le monde l'accepte</span></p>
+{row('etat','La banque centrale veille','à ce que la monnaie garde sa valeur',BP)}
+{quizblock}</div>''', F(6)),
 ]
 FITJS = "<script>/*fitjs*/document.fonts.ready.then(()=>{for(const e of document.querySelectorAll('.fit')){let f=124;while(e.offsetWidth>760&&f>60){f-=2;e.style.fontSize=f+'px'}}})</script>"
 import re
