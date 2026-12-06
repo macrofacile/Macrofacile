@@ -229,3 +229,45 @@ P['p2'] = [
 {row('euro','Ce que chacun gagne','salaires, entreprises, État',GP)}
 {nextpost('B','PIB réel et PIB nominal').replace(f'Partie B/{NPARTS}','Bonus')}</div>''', F(6)),
 ]
+
+# ---------- BONUS ----------
+def pile(x, n, price, year, col):
+    s = ''.join(f'<g transform="translate({x} {150-i*26}) rotate(-6)"><path d="M0 0 c0-14 130-18 140-6 c8 10-124 22-134 16 c-4-2-6-6-6-10 Z" fill="#F4C27A"/></g>' for i in range(n))
+    return s + f'<rect x="{x-6}" y="196" width="156" height="48" rx="12" fill="{col}" stroke-width="5"/>' + T(x+72,229,year,28) + f'<g transform="rotate(6 {x+110} 40)"><rect x="{x+56}" y="14" width="112" height="50" rx="12" fill="#fff" stroke-width="5"/>' + T(x+112,49,price,28) + '</g>'
+PILES = ('<svg width="{w}" viewBox="0 0 520 260" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">'
+  + pile(30,4,'1,00 €','2024','#DCD3FF') + pile(330,4,'1,10 €','2025','#FFE0B8') + harrow(222,130) + '</svg>')
+def bar(x, h, col, lab, val):
+    return f'<rect x="{x}" y="{230-h}" width="120" height="{h}" rx="10" fill="{col}"/>' + T(x+60,222-h,val,32) + T(x+60,272,lab,28)
+BARS = ('<svg width="{w}" viewBox="0 0 520 290" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">'
+  + bar(30,171,'#FFE0B8','nominal','+1,9 %') + bar(200,99,'#FF9E9E','prix','+1,1 %') + bar(370,72,'#BDEFC9','réel','+0,8 %')
+  + '<path d="M10 230 H510"/></svg>')
+TAGS = ('<svg width="{w}" viewBox="0 0 520 170" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">'
+  '<g transform="rotate(-6 120 85)"><path d="M20 85 L56 45 H220 V125 H56 Z" fill="#FFE0B8"/><circle cx="52" cy="85" r="8" fill="#fff"/>' + T(140,98,'110 €',38) + '<path d="M80 92 H200" stroke="#FF6B6B" stroke-width="8"/></g>'
+  + harrow(236,85) + '<g transform="rotate(4 400 85)"><path d="M300 85 L336 45 H500 V125 H336 Z" fill="#BDEFC9"/><circle cx="332" cy="85" r="8" fill="#fff"/>' + T(420,98,'100 €',38) + '</g>'
+  + T(260,160,'sans la hausse des prix',24) + '</svg>')
+LOUPE = ('<svg width="{w}" viewBox="0 0 360 220" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">'
+  + LOAF(150).replace('rotate(-24','rotate(-10') + '<circle cx="250" cy="90" r="62" fill="#fff" fill-opacity=".55"/><path d="M294 134 L340 190" stroke-width="16"/>' + T(250,102,'réel',34) + '</svg>')
+F = lambda n, t=5: foot('', n, t, bonus=True)
+P['bonus'] = [
+ cover(0, 'PIB réel et PIB nominal', dark=True),
+ slide(f'''<div class="tag">Le piège des prix</div><div class="mid" style="gap:30px;margin:auto 0">
+{ill(PILES.format(w=720),0,-2)}
+{row('carton','Le boulanger vend 100 baguettes','en 2024 et en 2025, pareil',VP)}
+{upr('Mais le prix passe de 1 € à 1,10 €','100 € → 110 € de baguettes vendues',OP)}
+{result("→ +10 %… sans 1 baguette de plus")}</div>''', F(2)),
+ slide(f'''<div class="tag">Nominal ou réel ?</div><div class="mid" style="gap:36px;margin:auto 0">
+{ill(TAGS.format(w=620),0,0)}
+<div class="card" style="background:{OP};gap:10px"><b style="font-size:46px">PIB nominal : +10 %</b><span style="font-size:34px;font-weight:500">calculé avec les prix de l'année → il grossit avec les prix</span></div>
+<div class="card" style="background:{GP};gap:10px"><b style="font-size:46px">PIB réel : 0 %</b><span style="font-size:34px;font-weight:500">on enlève la hausse des prix → il montre ce qu'on produit vraiment</span></div>
+{result("→ le réel : ce qu'on produit vraiment")}</div>''', F(3)),
+ slide(f'''<div class="tag">La France en 2025</div><div class="mid" style="gap:40px;margin:auto 0">
+{ill(BARS.format(w=700),0,0)}
+<p class="big" style="font-size:50px">Sur les +1,9 %, <span class="hl">+1,1 % viennent des prix</span></p>
+{result("→ la vraie croissance : +0,8 %")}</div>''', F(4)),
+ slide(f'''<div class="tag">À retenir</div><div class="mid" style="gap:40px;margin:auto 0">
+{ill(LOUPE.format(w=420),0,0)}
+<p class="big" style="font-size:54px">Quand on parle de <span class="hl">croissance</span>,<br>c'est le PIB réel</p>
+{row('euro','PIB nominal','avec la hausse des prix',OP)}
+{row('carton','PIB réel','ce qu\'on produit vraiment',GP)}
+{quizblock}</div>''', F(5)),
+]
