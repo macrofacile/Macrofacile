@@ -59,30 +59,31 @@ WAITER = ('<svg width="{w}" viewBox="0 0 520 220" fill="none" stroke="#121212" s
 F = lambda n, t=7: foot('PARTIE 1', n, t)
 P['p1'] = [
  cover(1, 'Pourquoi certains pays<br>sont plus riches ?').replace('white-space:nowrap">Pourquoi','white-space:normal;text-align:center">Pourquoi'),
- slide(f'''<div class="tag">Comment on compare ?</div><div class="mid" style="gap:30px;margin:auto 0">
-{ill(SPLITPIE.format(w=700),0,0)}
+ slide(f'''<div class="tag">Comment on compare ?</div><div class="mid" style="gap:51px;margin:auto 0">
+{ill(SPLITPIE.format(w=784),0,0)}
 <p class="big" style="font-size:48px">L'Inde produit plus que la France…<br><span class="hl">mais elle a 20 fois plus d'habitants</span></p>
 {row('menage',"On divise par le nombre d'habitants","c'est le PIB par habitant",GP)}
 {result('→ Inde ≈ 2 700 $ · France ≈ 46 000 $')}</div>''', F(2)),
- slide(f'''<div class="tag">Attention aux prix</div><div class="mid" style="gap:40px;margin:auto 0">
-{ill(PRICETAGS.format(w=680),0,0)}
+ slide(f'''<div class="tag">Attention aux prix</div><div class="mid" style="gap:68px;margin:auto 0">
+{ill(PRICETAGS.format(w=860),0,0)}
 <p class="big" style="font-size:50px">Avec 100 $, tu n'achètes<br><span class="hl">pas la même chose partout</span></p>
 {row('pourcent','On corrige avec les prix de chaque pays','pour comparer ce que les gens peuvent vraiment acheter',OP)}</div>''', F(3)),
- slide(f'''<div class="tag">Pourquoi moins cher là-bas ?</div><div class="mid" style="gap:20px;margin:auto 0">
-{ill(WAITER.format(w=520),0,0)}
+ slide(f'''<div class="tag">Pourquoi moins cher là-bas ?</div><div class="mid" style="gap:34px;margin:auto 0">
+{ill(WAITER.format(w=582),0,0)}
 {row('menage','Les salaires sont plus bas','un serveur gagne beaucoup moins qu\'à Paris'.replace(chr(92),'') if False else "un serveur gagne beaucoup moins qu'à Paris",BP)}<div class="arrow">↓</div>
 {row('euro','Donc les repas, le coiffeur, le taxi…','coûtent moins cher à produire, et à acheter',GP)}
 {okrow('Sauf ce qui vient du monde entier','iPhone, essence : même prix partout',RP,'no')}</div>''', F(4)),
- slide(f'''<div class="tag">Le grand rattrapage</div><div class="mid" style="gap:30px;margin:auto 0">
-{ill(KOREA.format(w=700),0,0)}
+ slide(f'''<div class="tag">Le grand rattrapage</div><div class="mid" style="gap:51px;margin:auto 0">
+{ill(KOREA.format(w=784),0,0)}
 <p class="big" style="font-size:48px">En 1960, la Corée du Sud<br>était <span class="hl">aussi pauvre que le Ghana</span></p>
 {result("→ aujourd'hui, elle est 14 fois plus riche")}</div>''', F(5)),
- slide(f'''<div class="tag">Mais pas partout</div><div class="mid" style="gap:30px;margin:auto 0">
-{ill(GLOBE.format(w=280),0,0)}
+ slide(f'''<div class="tag">Mais pas partout</div><div class="mid" style="gap:51px;margin:auto 0">
+{ill(GLOBE.format(w=400),0,0)}
 {okrow("Les pays d'Asie ont rattrapé","Corée du Sud, Taïwan, Singapour…",GP,'ok')}
 {okrow("Beaucoup de pays d'Afrique non","ils sont restés pauvres, avec peu de croissance",RP,'no')}
 {result("→ le rattrapage n'est pas automatique")}</div>''', F(6)),
  slide(f'''<div class="tag">À retenir</div><div class="mid" style="gap:40px;margin:auto 0">
+{ill(GLOBE.format(w=260),0,0)}
 <p class="big" style="font-size:52px">Pour comparer des pays :<br><span class="hl">le PIB par habitant</span></p>
 {row('euro','Corrigé des prix de chaque pays',"pour comparer ce qu'on peut vraiment acheter",OP)}
 {row('monde','Certains pays rattrapent les riches','mais pas tous',BP)}
@@ -93,32 +94,33 @@ P['p1'] = [
 F = lambda n, t=7: foot('PARTIE 2', n, t)
 P['p2'] = [
  cover(2, "D'où vient la croissance ?"),
- slide(f'''<div class="tag">Pour produire, il faut…</div><div class="mid" style="gap:36px;margin:auto 0">
-{ill(WORKER.format(w=500),0,0)}
+ slide(f'''<div class="tag">Pour produire, il faut…</div><div class="mid" style="gap:61px;margin:auto 0">
+{ill(WORKER.format(w=560),0,0)}
 {row('usine','Du capital',"les machines, les bâtiments : les fours d'Emma",OP)}
 {row('menage','Du travail','les gens qui travaillent : les boulangers',BP)}
 {result('→ plus de fours, plus de baguettes')}</div>''', F(2)),
- slide(f'''<div class="tag">Le 1er four change tout</div><div class="mid" style="gap:22px;margin:auto 0">
-{ill(ovens(3,520),0,0)}
+ slide(f'''<div class="tag">Le 1er four change tout</div><div class="mid" style="gap:37px;margin:auto 0">
+{ill(ovens(3,582),0,0)}
 {upr('1er four','+100 baguettes par jour',GP).replace('#FF6B6B','#7FDDB5')}
 {upr('2e four','+60 baguettes : les boulangers courent partout',BP).replace('#FF6B6B','#7FDDB5')}
 {upr('10e four',"+5 baguettes : personne pour s'en servir",OP).replace('#FF6B6B','#7FDDB5')}
 {result('→ chaque four en plus rapporte moins')}</div>''', F(3)),
- slide(f'''<div class="tag">Et les fours s'usent</div><div class="mid" style="gap:34px;margin:auto 0">
-{ill(BROKEN.format(w=600),0,0)}
+ slide(f'''<div class="tag">Et les fours s'usent</div><div class="mid" style="gap:57px;margin:auto 0">
+{ill(BROKEN.format(w=780),0,0)}
 <p class="big" style="font-size:50px">Chaque année,<br><span class="hl">des fours tombent en panne</span></p>
 {row('cle','Emma a 20 fours, 2 cassent par an','elle doit en racheter 2… juste pour rester pareil',OP)}</div>''', F(4)),
- slide(f'''<div class="tag">Le plafond</div><div class="mid" style="gap:34px;margin:auto 0">
-{ill(CEILING.format(w=640),0,0)}
+ slide(f'''<div class="tag">Le plafond</div><div class="mid" style="gap:57px;margin:auto 0">
+{ill(CEILING.format(w=800),0,0)}
 <p class="big" style="font-size:48px">Un jour, tout l'argent d'Emma sert<br><span class="hl">à remplacer les fours cassés</span></p>
 {result('→ la boulangerie ne grandit plus')}
 <p class="txt" style="font-size:36px">Pour un pays, c'est pareil.</p></div>''', F(5)),
- slide(f'''<div class="tag">La vraie clé : le progrès</div><div class="mid" style="gap:30px;margin:auto 0">
-{ill(ROCKET.format(w=640),0,0)}
+ slide(f'''<div class="tag">La vraie clé : le progrès</div><div class="mid" style="gap:51px;margin:auto 0">
+{ill(ROCKET.format(w=716),0,0)}
 {upr('Un four 2 fois plus rapide','avec les mêmes boulangers',GP).replace('#FF6B6B','#7FDDB5')}
 {upr('Une meilleure organisation','moins de temps perdu',BP).replace('#FF6B6B','#7FDDB5')}
 {result('→ plus de baguettes, sans plafond')}</div>''', F(6)),
- slide(f'''<div class="tag">À retenir</div><div class="mid" style="gap:32px;margin:auto 0">
+ slide(f'''<div class="tag">À retenir</div><div class="mid" style="gap:36px;margin:auto 0">
+{ill(ROCKET.format(w=480),0,0)}
 <p class="big" style="font-size:50px">Accumuler des machines<br><span class="hl">finit par plafonner</span></p>
 {row('usine','Plus de capital','une croissance qui ralentit',OP)}
 {row('up','Le progrès technique','une croissance qui peut durer',GP)}
