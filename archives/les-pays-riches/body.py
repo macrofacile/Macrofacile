@@ -112,5 +112,44 @@ P['p2'] = [
 <p class="big" style="font-size:50px">Accumuler des machines<br><span class="hl">finit par plafonner</span></p>
 {row('usine','Plus de capital','une croissance qui ralentit',OP)}
 {row('up','Le progrès technique','une croissance qui peut durer',GP)}
-{nextpost('B','Bonus').replace('Partie B/2','Bonus')}</div>''', F(7)),
+{nextpost('B','Pourquoi c\'est moins cher là-bas ?').replace('Partie B/2','Bonus')}</div>''', F(7)),
+]
+
+# ---------- BONUS ----------
+WAITER = ('<svg width="{w}" viewBox="0 0 520 220" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">'
+ '<circle cx="110" cy="70" r="36" fill="#FFE0B8"/><path d="M50 200 c0-70 120-70 120 0 Z" fill="#fff"/><path d="M100 140 l10 14 l10 -14" stroke-width="5"/>'
+ '<path d="M180 120 H260" stroke-width="5"/><ellipse cx="220" cy="112" rx="44" ry="10" fill="#E0E0E0"/><path d="M190 110 c0-30 60-30 60 0" fill="#FFB870"/>'
+ + harrow(290,120) + '<rect x="350" y="64" width="160" height="112" rx="16" fill="#7FDDB5"/>' + T(430,112,'salaire',32) + T(430,152,'plus bas',34) + '</svg>')
+PHONE = ('<svg width="{w}" viewBox="0 0 440 220" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">'
+ '<rect x="40" y="20" width="110" height="190" rx="20" fill="#fff"/><rect x="56" y="44" width="78" height="130" rx="6" fill="#CDE6FF"/><circle cx="95" cy="192" r="7"/>'
+ '<rect x="200" y="70" width="100" height="140" rx="10" fill="#FF6B6B"/><path d="M300 100 h30 v80 a14 14 0 0 1 -28 0" stroke-width="5"/><rect x="216" y="90" width="68" height="40" rx="6" fill="#fff"/>'
+ + '<g transform="rotate(-6 380 60)"><rect x="330" y="30" width="100" height="56" rx="12" fill="#FFD166"/>' + T(380,68,'prix',30) + '</g></svg>')
+F = lambda n, t=6: foot('', n, t, bonus=True)
+P['bonus'] = [
+ cover(0, 'Pourquoi c\'est moins<br>cher là-bas ?', dark=True).replace('white-space:nowrap">Pourquoi','white-space:normal;text-align:center">Pourquoi'),
+ slide(f'''<div class="tag">Le constat</div><div class="mid" style="gap:40px;margin:auto 0">
+{ill(PRICETAGS.format(w=680),0,0)}
+<p class="big" style="font-size:52px">En voyage en Inde,<br><span class="hl">tout paraît moins cher</span></p>
+{row('carton','Un repas, un coiffeur, un taxi…',"souvent plusieurs fois moins cher qu'en France",OP)}</div>''', F(2)),
+ slide(f'''<div class="tag">La raison : les salaires</div><div class="mid" style="gap:20px;margin:auto 0">
+{ill(WAITER.format(w=600),0,0)}
+{row('menage','Le serveur gagne beaucoup moins',"qu'un serveur à Paris",BP)}<div class="arrow">↓</div>
+{row('usine','Le resto paie moins cher ses employés','ses coûts sont plus bas',GP)}<div class="arrow">↓</div>
+{row('euro','Il peut vendre son repas moins cher','et rester rentable',OP)}</div>''', F(3)),
+ slide(f'''<div class="tag">Et pourquoi des salaires bas ?</div><div class="mid" style="gap:30px;margin:auto 0">
+{ill(ovens(2,360),0,0)}
+<p class="big" style="font-size:48px">Chaque travailleur<br><span class="hl">produit moins par heure</span></p>
+{row('cle',"Moins de machines et d'outils modernes",'comme Emma avec un seul four',OP)}
+{row('menage','Moins de formation en moyenne','moins de capital humain',BP)}
+{result('→ produire moins = être payé moins')}</div>''', F(4)),
+ slide(f'''<div class="tag">Mais pas tout !</div><div class="mid" style="gap:34px;margin:auto 0">
+{ill(PHONE.format(w=500),0,0)}
+{okrow('Moins cher','ce qui est fait sur place : repas, coiffeur, loyer',GP,'ok')}
+{okrow('Le même prix partout','iPhone, essence : leur prix est fixé dans le monde entier',RP,'no')}
+{result('→ un iPhone = des mois de salaire')}</div>''', F(5)),
+ slide(f'''<div class="tag">À retenir</div><div class="mid" style="gap:36px;margin:auto 0">
+<p class="big" style="font-size:52px">Moins cher là-bas,<br>car <span class="hl">les salaires sont plus bas</span></p>
+{row('up','Et les salaires sont bas','car chaque travailleur produit moins',OP)}
+{row('monde','Ce qui vient du monde entier','coûte le même prix partout',BP)}
+{quizblock}</div>''', F(6)),
 ]
