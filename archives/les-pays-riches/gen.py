@@ -422,6 +422,11 @@ P['p1'] = [
 {nextpost(2,"D'où vient la croissance ?")}</div>''', F(7)),
 ]
 
+BAKERS = ('<svg width="{w}" viewBox="0 0 760 210" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">'
+ + ''.join(f'<circle cx="{x}" cy="60" r="26" fill="#FFE0B8"/><path d="M{x-26} 54 c0-26 52-26 52 0 Z" fill="#fff"/><path d="M{x-42} 160 c0-56 84-56 84 0 Z" fill="#CDE6FF"/>' for x in (60,160))
+ + ''.join(f'<rect x="{x}" y="50" width="110" height="110" rx="14" fill="#FFB870"/><rect x="{x+18}" y="84" width="74" height="56" rx="8" fill="#FFE0B8"/>' + T(x+55,200,lab,34,col) for x,lab,col in ((270,'+100','#121212'),(420,'+60','#121212'),(570,'+10','#FF6B6B')))
+ + '</svg>')
+
 # ---------- PARTIE 2 ----------
 F = lambda n, t=7: foot('PARTIE 2', n, t)
 P['p2'] = [
@@ -431,16 +436,17 @@ P['p2'] = [
 {row('usine','Du capital',"les machines, les bâtiments : les fours d'Emma",OP)}
 {row('menage','Du travail','les gens qui travaillent : les boulangers',BP)}
 {result('→ plus de fours, plus de baguettes')}</div>''', F(2)),
- slide(f'''<div class="tag">Le 1er four change tout</div><div class="mid" style="gap:37px;margin:auto 0">
-{ill(ovens(3,582),0,0)}
-{upr('1er four','+100 baguettes par jour',GP).replace('#FF6B6B','#7FDDB5')}
-{upr('2e four','+60 baguettes : les boulangers courent partout',BP).replace('#FF6B6B','#7FDDB5')}
-{upr('10e four',"+5 baguettes : personne pour s'en servir",OP).replace('#FF6B6B','#7FDDB5')}
-{result('→ chaque four en plus rapporte moins')}</div>''', F(3)),
+ slide(f'''<div class="tag">Le 1er four change tout</div><div class="mid" style="gap:24px;margin:auto 0">
+{ill(BAKERS.format(w=700),0,0)}
+<p class="big" style="font-size:48px">Emma n'a que <span class="hl">2 boulangers</span></p>
+{upr('1er four : +100 baguettes','les 2 boulangers l\'utilisent à fond'.replace(chr(92),'') if False else "les 2 boulangers l'utilisent à fond",GP).replace('#FF6B6B','#7FDDB5')}
+{upr('2e four : +60 baguettes','ils se partagent les 2 fours, ils courent partout',BP).replace('#FF6B6B','#7FDDB5')}
+{upr('3e four : +10 baguettes',"plus personne n'a le temps de s'en occuper",OP).replace('#FF6B6B','#7FDDB5')}
+{result('→ chaque four en plus sert moins')}</div>''', F(3)),
  slide(f'''<div class="tag">Et les fours s'usent</div><div class="mid" style="gap:57px;margin:auto 0">
 {ill(BROKEN.format(w=780),0,0)}
 <p class="big" style="font-size:50px">Chaque année,<br><span class="hl">des fours tombent en panne</span></p>
-{row('cle','Emma a 20 fours, 2 cassent par an','elle doit en racheter 2… juste pour rester pareil',OP)}</div>''', F(4)),
+{row('cle','Emma a 20 fours, 2 cassent par an','elle doit en racheter 2… juste pour garder la même production',OP)}</div>''', F(4)),
  slide(f'''<div class="tag">Le plafond</div><div class="mid" style="gap:57px;margin:auto 0">
 {ill(CEILING.format(w=800),0,0)}
 <p class="big" style="font-size:48px">Un jour, tout l'argent d'Emma sert<br><span class="hl">à remplacer les fours cassés</span></p>
