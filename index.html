@@ -408,6 +408,18 @@ footer{font-weight:400;color:#4A4A4A}
 .qtile b{flex:none;font-size:14px}
 .qtile:active{transform:translateY(2px);box-shadow:0 2px 0 var(--edge)}
 @media (min-width:700px){.qgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.qcar{margin:0;padding:14px 4px 18px}}
+.qbig,.qtile,.qdefi,.scv{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.qgo{transition:background-color .18s ease,color .18s ease,transform .18s ease}
+@media (hover:hover){
+.qbig:hover{transform:translate(-2px,-4px) rotate(-.6deg);box-shadow:7px 10px 0 var(--edge)}
+.qbig:hover .qgo,.qbig .qgo:hover{background:#FFD166;color:#121212;transform:scale(1.06)}
+.qtile:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--edge)}
+.qdefi:hover{transform:translate(-2px,-3px);box-shadow:6px 9px 0 #FFD166}
+.qdefi:hover .qgo{background:#fff;color:#121212;transform:scale(1.06)}
+.scv:hover{transform:translate(-2px,-4px) rotate(-.8deg);box-shadow:7px 10px 0 var(--edge)}
+.scv:hover .cf i{background:#FFD166;transform:scale(1.15)}
+.scv .cf i{transition:transform .18s ease,background-color .18s ease}
+}
 </style>
 </head>
 <body>
