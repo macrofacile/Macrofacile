@@ -350,6 +350,47 @@ footer{font-weight:400;color:#4A4A4A}
 .qtop .back{white-space:nowrap}
 .featured .big{white-space:nowrap}
 @media (max-width:600px){.qlabel{font-size:21px;padding:7px 12px 10px}.qtop .back{font-size:14px;padding:8px 12px}.featured .big{font-size:29px}}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+.scv{all:unset;box-sizing:border-box;min-width:0;cursor:pointer;position:relative;aspect-ratio:4/5;border:2.5px solid var(--edge);border-radius:18px;box-shadow:4px 6px 0 var(--edge);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px 8px 36px;transition:transform .15s;-webkit-tap-highlight-color:transparent}
+.scv:active{transform:translate(2px,3px);box-shadow:2px 3px 0 var(--edge)}
+.scv:focus-visible{outline:3px solid #FFD166;outline-offset:4px}
+.scv .ct{background:#fff;border:2.5px solid var(--edge);border-radius:10px;box-shadow:3px 4px 0 var(--edge);font-weight:700;font-size:clamp(12px,3.7vw,22px);padding:5px 8px 8px;transform:rotate(-2deg);text-align:center;line-height:1;white-space:nowrap;max-width:96%}
+.scv .cp{background:#FF6B6B;color:#fff;border:2px solid var(--edge);border-radius:9px;box-shadow:2px 3px 0 var(--edge);font-size:clamp(11px,3vw,14px);font-weight:500;padding:4px 9px 6px;text-align:center;line-height:1.2;max-width:92%;transform:rotate(1.5deg)}
+.scv .cf{position:absolute;bottom:9px;left:9px;right:9px;display:flex;justify-content:space-between;align-items:center;font-size:clamp(10px,2.8vw,13px);font-weight:600}
+.scv .cf span{background:#121212;color:#fff;border-radius:999px;padding:2px 9px 4px}
+.scv .cf i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--edge);display:grid;place-items:center;font-size:14px;line-height:1}
+.scv .cnew{position:absolute;top:-11px;right:-6px;background:#FFD166;border:2px solid var(--edge);border-radius:8px;font-size:12px;font-weight:700;padding:2px 9px 4px;transform:rotate(6deg);color:#121212}
+.shd{background:#fff;border:2.5px solid var(--edge);border-radius:22px;box-shadow:4px 6px 0 var(--edge);padding:30px 16px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.shd .ct{background:#fff;border:2.5px solid var(--edge);border-radius:12px;box-shadow:3px 4px 0 var(--edge);font-weight:700;font-size:clamp(20px,6vw,32px);padding:6px 14px 10px;transform:rotate(-2deg);line-height:1}
+.shd .cp{background:#FF6B6B;color:#fff;border:2px solid var(--edge);border-radius:10px;box-shadow:2px 3px 0 var(--edge);font-size:15px;padding:5px 12px 7px;transform:rotate(1deg)}
+.stl{position:relative;padding-left:50px;display:flex;flex-direction:column;gap:18px}
+.stl:before{content:"";position:absolute;left:19px;top:14px;bottom:14px;width:4px;background:var(--edge);border-radius:2px}
+.sst{position:relative;background:#fff;border:2.5px solid var(--edge);border-radius:18px;box-shadow:0 4px 0 var(--edge);padding:16px}
+.sst .dot{position:absolute;left:-50px;top:12px;width:42px;height:42px;border-radius:50%;border:2.5px solid var(--edge);background:#FFD166;font-weight:700;display:grid;place-items:center;font-size:14px}
+.sst b{font-size:18px;line-height:1.2;display:block}.sst p{font-size:15px;color:#444;margin:6px 0 0;line-height:1.4}.sst .k{margin-top:10px;background:#FFF4D1;border-radius:10px;padding:8px 10px;font-size:14px;color:#121212}
+.sback{align-self:flex-start}
+@media (min-width:700px){.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.scv .ct{font-size:26px}.scv .cp{font-size:16px}.scv .cf{font-size:14px}}
+.qcar{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:14px 20px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.qcar::-webkit-scrollbar{display:none}
+.qbig{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:min(82%,360px);scroll-snap-align:center;position:relative;border:2.5px solid var(--edge);border-radius:24px;box-shadow:4px 6px 0 var(--edge);padding:24px 18px 18px;display:flex;flex-direction:column;gap:16px;-webkit-tap-highlight-color:transparent}
+.qbig:active{transform:translate(2px,3px);box-shadow:2px 3px 0 var(--edge)}
+.qbig .qt{align-self:flex-start;background:#fff;border:2.5px solid var(--edge);border-radius:12px;box-shadow:3px 4px 0 var(--edge);font-weight:700;font-size:clamp(17px,5.4vw,24px);padding:5px 12px 9px;transform:rotate(-2deg);line-height:1;white-space:nowrap;max-width:100%}
+.qbig .qq{background:#fff;border:2px dashed var(--edge);border-radius:16px;padding:12px 14px 14px;font-size:16px;font-weight:600;line-height:1.3;min-height:96px}
+.qbig .qq small{display:block;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#888;margin-bottom:6px}
+.qbig .qf{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qbig .qm{font-size:13px;font-weight:600}
+.qgo{background:#121212;color:#fff;border-radius:999px;padding:9px 16px 11px;font-weight:700;font-size:15px;white-space:nowrap}
+.qnew{position:absolute;top:-12px;right:14px;background:#FFD166;border:2px solid var(--edge);border-radius:8px;font-size:12px;font-weight:700;padding:2px 9px 4px;transform:rotate(5deg)}
+.qdots{display:flex;gap:6px;justify-content:center}.qdots i{width:8px;height:8px;border-radius:4px;background:#C4C4C4;transition:width .2s}.qdots i.on{width:22px;background:#121212}
+.qdefi{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;background:#121212;color:#fff;border-radius:20px;box-shadow:4px 6px 0 #FFD166;padding:16px 16px}
+.qdefi .dice{flex:none;width:46px;height:46px;border-radius:12px;background:#FFD166;display:grid;place-items:center;color:#121212}
+.qdefi .qdt{flex:1}.qdefi b{display:block;font-size:18px}.qdefi small{display:block;font-size:13px;color:#bbb;margin-top:2px}
+.qdefi .qgo{background:#FFD166;color:#121212}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qtile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;border:2.5px solid var(--edge);border-radius:16px;box-shadow:0 4px 0 var(--edge);padding:13px 14px 15px;font-weight:700;font-size:15px;line-height:1.15}
+.qtile b{flex:none;font-size:14px}
+.qtile:active{transform:translateY(2px);box-shadow:0 2px 0 var(--edge)}
+@media (min-width:700px){.qgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.qcar{margin:0;padding:14px 4px 18px}}
 </style>
 
 <div class="wrap">
@@ -470,88 +511,92 @@ function title(before,marked){const h=el('h1',{},before);h.append(el('span',{cla
 
 
 const SERIES=[
-  {id:'paysriches', title:'Les pays riches', sub:'2 parties pour comprendre pourquoi certains pays sont riches', quiz:'paysriches', parts:[
+  {id:'paysriches', tag:'Pourquoi certains pays sont riches ?', title:'Les pays riches', sub:'2 parties pour comprendre pourquoi certains pays sont riches', quiz:'paysriches', parts:[
     {n:'1/2', t:'Pourquoi certains pays sont plus riches ?', d:'On compare le PIB par habitant, corrigé des prix. Les prix sont plus bas dans les pays pauvres car les salaires sont plus bas.', k:'En 1960, la Corée du Sud était aussi pauvre que le Ghana. Aujourd’hui, elle est 14 fois plus riche.'},
     {n:'2/2', t:'D’où vient la croissance ?', d:'Il faut du capital (machines) et du travail. Mais chaque machine en plus rapporte moins, et les machines s’usent.', k:'La vraie clé, c’est le progrès technique.'},
     {n:'Bonus', t:'Pourquoi la France grandit lentement ?', d:'Les pays pauvres rattrapent vite en copiant ce qui existe déjà. Les pays riches doivent inventer, et c’est plus lent.', k:'France : environ 1 % par an, Inde : environ 7 %.'}
   ]},
-  {id:'inflation', title:'L’inflation', sub:'2 parties pour comprendre pourquoi les prix montent (ou baissent)', quiz:'inflation', parts:[
+  {id:'inflation', tag:'Pourquoi tout augmente ?', title:'L’inflation', sub:'2 parties pour comprendre pourquoi les prix montent (ou baissent)', quiz:'inflation', parts:[
     {n:'1/2', t:'Pourquoi les prix montent ?', d:'Trop de demande ou des coûts plus chers → les prix montent. Quand le chômage baisse, les salaires puis les prix augmentent.', k:'Pour calmer les prix, la BCE monte ses taux… au prix d’un peu plus de chômage.'},
     {n:'2/2', t:'Et si les prix baissent ?', d:'La déflation : on attend pour acheter → on vend moins → on licencie → les prix baissent encore.', k:'La BCE est coincée : elle ne peut pas descendre ses taux sous 0 %.'},
     {n:'Bonus', t:'Pourquoi la BCE veut que les prix montent ?', d:'Elle vise 2 % par an pour tous les pays de l’euro. Plus d’inflation ne rend pas plus riche : salaire +5 %, courses +5 % → rien ne change.', k:'2 % : assez pour éviter la déflation, assez bas pour ne presque pas le sentir.'}
   ]},
-  {id:'salaires', title:'Les salaires', sub:'2 parties pour comprendre pourquoi tu gagnes ce que tu gagnes', quiz:'salaires', parts:[
+  {id:'salaires', tag:'Comment se fixe ton salaire ?', title:'Les salaires', sub:'2 parties pour comprendre pourquoi tu gagnes ce que tu gagnes', quiz:'salaires', parts:[
     {n:'1/2', t:'Comment se fixe ton salaire ?', d:'Ton salaire se négocie : plus tu es difficile à remplacer, plus tu peux demander. Quand le chômage est bas, les salariés ont plus de pouvoir.', k:'Certaines entreprises paient plus exprès, pour motiver et garder leurs salariés.'},
     {n:'2/2', t:'Salaires et prix', d:'Salaires ↑ → coûts ↑ → prix ↑. Ce qui compte, c’est le salaire réel : ce que ton salaire permet d’acheter.', k:'Grosses marges ou prix qui s’emballent → ton salaire achète moins.'},
     {n:'Bonus', t:'Le SMIC, le salaire minimum', d:'Environ 1 478 € net par mois depuis juin 2026. Il suit les prix pour protéger le pouvoir d’achat.', k:'On débat : il protège les moins payés, mais trop haut, il pourrait freiner l’embauche.'}
   ]},
-  {id:'banques', title:'Les banques', sub:'2 parties pour comprendre ce que ta banque fait de ton argent', quiz:'banques', parts:[
+  {id:'banques', tag:'Comment elles fonctionnent', title:'Les banques', sub:'2 parties pour comprendre ce que ta banque fait de ton argent', quiz:'banques', parts:[
     {n:'1/2', t:'Comment elles fonctionnent', d:'Une banque garde ton argent (les dépôts) et le prête à d’autres (le crédit). Elle gagne sur la différence de taux.', k:'Ton argent est retirable tout de suite, mais le crédit est remboursé sur des années.'},
     {n:'2/2', t:'Quand une banque tombe', d:'Si tout le monde retire en même temps → panique bancaire. Illiquide = pas de cash tout de suite ; insolvable = vraie faillite.', k:'Ton argent est protégé jusqu’à 100 000 € par banque.'},
     {n:'Bonus', t:'2008 : la crise des subprimes', d:'Des crédits risqués revendus partout → les prix des maisons baissent → Lehman Brothers fait faillite.', k:'Les banques prêtent moins → crise pour tout le monde.'}
   ]},
-  {id:'croissance', title:'La croissance', sub:'2 parties pour comprendre comment on fait accélérer (ou freiner) l’économie', quiz:'croissance', parts:[
+  {id:'croissance', tag:'Accélérer ou freiner l’économie', title:'La croissance', sub:'2 parties pour comprendre comment on fait accélérer (ou freiner) l’économie', quiz:'croissance', parts:[
     {n:'1/2', t:'L’État', d:'Il a 2 boutons : les impôts et les dépenses publiques. Moins d’impôts ou plus de dépenses → on achète plus → on produit plus.', k:'Pour ralentir, il fait l’inverse (ex. : pour réduire ses dettes).'},
     {n:'2/2', t:'La banque centrale', d:'La BCE fixe les taux d’intérêt. Taux bas → on accélère ; taux hauts → on freine pour calmer les prix.', k:'L’économie a 2 pédales : tout dépend de si l’État et la BCE vont dans le même sens.'},
     {n:'Bonus', t:'Le Covid : tout le monde accélère', d:'2020 : chômage partiel payé par l’État + taux autour de 0 % → l’économie repart en 2021.', k:'Puis les prix flambent → la BCE monte ses taux à partir de l’été 2022.'}
   ]},
-  {id:'monnaie', title:'La monnaie', sub:'2 parties pour comprendre l’argent qu’on utilise tous les jours', quiz:'monnaie', parts:[
+  {id:'monnaie', tag:'C’est quoi ?', title:'La monnaie', sub:'2 parties pour comprendre l’argent qu’on utilise tous les jours', quiz:'monnaie', parts:[
     {n:'1/2', t:'C’est quoi ?', d:'Les billets et les pièces + l’argent sur ton compte. Sans monnaie, il faudrait faire du troc.', k:'Elle sert à payer, comparer les prix et garder pour plus tard.'},
     {n:'2/2', t:'Les banques et le crédit', d:'La banque garde ton argent, te permet de payer et prête : Emma emprunte 10 000 € et rembourse chaque mois.', k:'Elle rembourse un peu plus : ce sont les intérêts.'},
     {n:'Bonus', t:'Pourquoi un billet de 20 € vaut 20 € ?', d:'Un billet, c’est du papier. Il vaut 20 € parce que tout le monde l’accepte.', k:'Une monnaie, c’est d’abord une question de confiance.'}
   ]},
-  {id:'demande', title:'La demande', sub:'2 parties pour comprendre qui achète ce qu’on produit', quiz:'demande', parts:[
+  {id:'demande', tag:'Qui achète ?', title:'La demande', sub:'2 parties pour comprendre qui achète ce qu’on produit', quiz:'demande', parts:[
     {n:'1/2', t:'Qui achète ?', d:'Les ménages (selon leur revenu disponible), les entreprises (selon les taux d’intérêt), l’État (seulement quand il achète) et l’étranger (les exportations).', k:'La France achète plus qu’elle ne vend à l’étranger : c’est un déficit commercial.'},
     {n:'2/2', t:'L’effet boule de neige', d:'La demande monte → les entreprises produisent plus → les revenus montent → on consomme plus… et ça repart.', k:'Ça marche aussi dans l’autre sens : une usine ferme → on achète moins → les commerces licencient.'},
     {n:'Bonus', t:'Le paradoxe de l’épargne', d:'Si tout le monde épargne plus en même temps → la demande chute → les revenus baissent.', k:'Au final, on n’épargne pas plus.'}
   ]},
-  {id:'pib', title:'Le PIB', sub:'2 parties pour comprendre ce que produit un pays', quiz:'pib', parts:[
+  {id:'pib', tag:'C’est quoi, le PIB ?', title:'Le PIB', sub:'2 parties pour comprendre ce que produit un pays', quiz:'pib', parts:[
     {n:'1/2', t:'C’est quoi, le PIB ?', d:'Le Produit Intérieur Brut : la valeur de tout ce qu’on produit en France en 1 an, environ 3 000 milliards d’euros. On compte la baguette à 1,20 €, pas la farine.', k:'Le four du boulanger compte aussi : c’est un investissement.'},
     {n:'2/2', t:'3 façons de le calculer', d:'Ce qu’on produit (1,20 €) = ce que chacun ajoute (0,20 + 0,30 + 0,70) = ce que chacun gagne (salariés, entreprises, État).', k:'Les 3 donnent toujours le même résultat.'},
     {n:'Bonus', t:'PIB réel et PIB nominal', d:'Le PIB peut monter juste parce que les prix montent → le PIB réel enlève l’effet des prix.', k:'France 2025 : nominal +1,9 %, prix +1,1 %, réel +0,8 %.'}
   ]}
 ];
 const NEXT_SERIES='L’inflation';
+const SCOL={pib:'#BFDFFF',demande:'#DDF5B5',monnaie:'#FFE2EC',croissance:'#FFE2C6',banques:'#D3F4E6',salaires:'#FFC2B4',inflation:'#F6E27A',paysriches:'#C9D3FF'};
 function series(){
   state=null; setTab('series'); app.innerHTML='';
   const norm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-  const intro=el('section',{class:'center'},el('span',{class:'eyebrow'},'Les séries'),title('Révise ','série par série'),
-    el('p',{class:'lede'},'L’essentiel de chaque série publiée sur Insta, en quelques lignes.'));
+  const intro=el('section',{class:'center'},el('span',{class:'eyebrow'},'Les séries'),title('Toutes les ','séries'),
+    el('p',{class:'lede'},'Touche une couverture pour revoir l’essentiel.'));
   const input=el('input',{class:'search',id:'search-series',type:'search',placeholder:'Cherche une série…','aria-label':'Chercher une série'});
   const count=el('p',{class:'count'});
-  const list=el('div',{style:'display:flex;flex-direction:column;gap:28px'});
-  function card(sr,open){
-    const q=QUIZZES.find(z=>z.id===sr.quiz);
-    const parts=el('ol',{class:'parts'});
-    sr.parts.forEach(pt=>parts.append(el('li',{class:'part'},
-      el('span',{class:'pn'},pt.n),
-      el('div',{class:'pt'},el('b',{},pt.t),el('p',{},pt.d),el('p',{class:'pk'},pt.k)))));
-    const ig=el('a',{class:'btn ghost insta',href:INSTA_URL,target:'_blank',rel:'noopener'});ig.innerHTML=IGSVG+'<span>Voir sur Insta</span>';
-    const chev=el('span',{class:'chev','aria-hidden':'true'});chev.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
-    const body=el('div',{class:'sbody'},parts,
-      el('div',{class:'actions'},q?el('button',{class:'btn primary',type:'button',onclick:()=>start(q)},'Faire le quiz →'):null,ig));
-    const SCOL={pib:'#BFDFFF',demande:'#DDF5B5',monnaie:'#FFE2EC',croissance:'#FFE2C6',banques:'#D3F4E6',salaires:'#FFC2B4',inflation:'#F6E27A',paysriches:'#C9D3FF'};
-    const sec=el('section',{class:'serie'+(open?' open':''),style:SCOL[sr.id]?'background:'+SCOL[sr.id]:null});
-    const tg=el('button',{class:'stoggle',type:'button','aria-expanded':open?'true':'false'},
-      el('span',{class:'qlabel'},sr.title),el('p',{class:'ssub'},sr.sub+' · '+sr.parts.length+' posts'),chev);
-    tg.addEventListener('click',()=>{const o=sec.classList.toggle('open');tg.setAttribute('aria-expanded',o?'true':'false')});
-    sec.append(tg,body);
-    return sec;
+  const list=el('div',{});
+  function cover(sr,isNew){
+    const b=el('button',{class:'scv',type:'button',style:'background:'+(SCOL[sr.id]||'#fff'),'aria-label':sr.title+' : voir la série'},
+      isNew?el('span',{class:'cnew'},'Nouveau'):null,
+      el('span',{class:'ct'},sr.title.toUpperCase()),
+      el('span',{class:'cp'},sr.tag||''),
+      el('span',{class:'cf'},el('span',{},sr.parts.length>2?(sr.parts.length-1)+' parties + bonus':sr.parts.length+' parties'),el('i',{},'›')));
+    b.addEventListener('click',()=>serie(sr));
+    return b;
   }
   function render(){
     const t=norm(input.value.trim());
     const name=sr=>norm(sr.title).replace(/^(le|la|les|l')\s*/,'');
     const first=SERIES.filter(sr=>!t||name(sr).startsWith(t)||norm(sr.title).startsWith(t));
-    const others=t?SERIES.filter(sr=>!first.includes(sr)&&(norm(sr.title+' '+sr.sub+' '+sr.parts.map(p=>p.t+' '+p.d+' '+p.k).join(' ')).includes(t))):[];
+    const others=t?SERIES.filter(sr=>!first.includes(sr)&&(norm(sr.title+' '+(sr.tag||'')+' '+sr.sub+' '+sr.parts.map(p=>p.t+' '+p.d+' '+p.k).join(' ')).includes(t))):[];
     const f=first.concat(others);
     list.innerHTML='';
-    count.textContent=t?(f.length+(f.length>1?' séries':' série')):(SERIES.length+(SERIES.length>1?' séries':' série'));
+    count.textContent=(t?f.length:SERIES.length)+((t?f.length:SERIES.length)>1?' séries':' série');
     if(!f.length){list.append(el('p',{class:'empty'},'Pas encore de série sur ce sujet. Elle arrive peut-être bientôt !'));return}
-    f.forEach((sr,i)=>{if(i===first.length&&others.length)list.append(el('p',{class:'letter'},first.length?'Autres séries qui en parlent':'Séries qui en parlent'));list.append(card(sr,i>=first.length))});
+    const g=el('div',{class:'sgrid'});f.forEach(sr=>g.append(cover(sr,sr===SERIES[0]&&!t)));list.append(g);
   }
   input.addEventListener('input',render);
   app.append(el('div',{style:'display:flex;flex-direction:column;gap:28px'},intro,el('section',{class:'card'},input,count),list));
   render(); window.scrollTo({top:0});
+}
+function serie(sr){
+  state=null; setTab('series'); app.innerHTML='';
+  const q=QUIZZES.find(z=>z.id===sr.quiz);
+  const back=el('button',{class:'btn ghost sback',type:'button',onclick:series},'← Toutes les séries');
+  const hd=el('section',{class:'shd',style:'background:'+(SCOL[sr.id]||'#fff')},el('span',{class:'ct'},sr.title.toUpperCase()),el('span',{class:'cp'},sr.tag||''));
+  const tl=el('div',{class:'stl'});
+  sr.parts.forEach(pt=>tl.append(el('div',{class:'sst'},el('span',{class:'dot'},pt.n==='Bonus'?'B':pt.n),el('b',{},pt.t),el('p',{},pt.d),el('div',{class:'k'},'→ '+pt.k))));
+  const ig=el('a',{class:'btn ghost insta',href:INSTA_URL,target:'_blank',rel:'noopener'});ig.innerHTML=IGSVG+'<span>Voir sur Insta</span>';
+  app.append(el('div',{style:'display:flex;flex-direction:column;gap:26px'},back,hd,tl,
+    el('div',{class:'actions'},q?el('button',{class:'btn primary',type:'button',onclick:()=>start(q)},'Faire le quiz →'):null,ig)));
+  window.scrollTo({top:0});
 }
 function ask2(){
   state=null; setTab('ask'); app.innerHTML='';
@@ -640,34 +685,36 @@ function accueil(){
 
 function home(){
   state=null; setTab('quiz'); app.innerHTML='';
-  const intro=el('section',{class:'center'},el('span',{class:'eyebrow'},'Les quiz'),title('Teste-toi, ','thème par thème'),
-    el('p',{class:'lede'},'Choisis un thème et réponds aux questions. Après chaque réponse, une explication simple pour bien retenir.'));
-  const feat=QUIZZES.filter(z=>z.featured), rest=QUIZZES.filter(z=>!z.featured);
+  const SC=typeof SCOL!=='undefined'?SCOL:{};
+  const nice=z=>{const s=SERIES.find(sr=>sr.quiz===z.id);return s?s.title:z.title};
+  const intro=el('section',{class:'center'},el('span',{class:'eyebrow'},'Les quiz'),title('Prêt à ','te tester ?'),
+    el('p',{class:'lede'},'Swipe, choisis un quiz, et retiens l’essentiel grâce aux explications.'));
   const sq=SERIES.map(sr=>QUIZZES.find(z=>z.id===sr.quiz)).filter(Boolean);
   const done=sq.filter(z=>getBest(z.id)===z.questions.length).length;
   intro.append(el('p',{class:'badges'},ico(STAR),'Badges : ',el('b',{},done+' / '+sq.length),(sq.length>1?' séries réussies':' série réussie')+' à 100 %'));
-  const blocks=[intro];
-  feat.forEach((z,fi)=>{const best=getBest(z.id);
-    blocks.push(el('button',{class:'featured',type:'button',style:z.bg?'background:'+z.bg:null,onclick:()=>start(z)},
-      fi===0?el('span',{class:'new'},'Nouveau'):null,
-      el('span',{class:'big'},z.title),
-      el('span',{class:'ft'},'Le quiz de toute la série'),
-      el('span',{class:'fs'},z.sub),
-      el('span',{class:'go'},bestPill(best,z.questions.length),el('span',{class:'cta'},'Commencer ',el('span',{class:'arr'},'→')))))});
+  const car=el('div',{class:'qcar'}),dots=el('div',{class:'qdots'});
+  sq.forEach((z,k)=>{const best=getBest(z.id);const q0=z.questions[0].q;
+    const c=el('button',{class:'qbig',type:'button',style:'background:'+(SC[z.id]||z.bg||'#fff'),onclick:()=>start(z)},
+      k===0?el('span',{class:'qnew'},'Nouveau'):null,
+      el('span',{class:'qt'},nice(z).toUpperCase()),
+      el('span',{class:'qq'},el('small',{},'Question 1'),'« '+q0+' »'),
+      el('span',{class:'qf'},el('span',{class:'qm'},best==null?z.questions.length+' questions':'Ton record : '+best+'/'+z.questions.length),el('span',{class:'qgo'},best==null?'Jouer →':'Rejouer →')));
+    car.append(c);dots.append(el('i',{}))});
+  const upd=()=>{const w=car.firstChild?car.firstChild.offsetWidth+16:1;const k=Math.round(car.scrollLeft/w);[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===k))};
+  car.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
   const bd=getBest('defi');
-  blocks.push(el('button',{class:'defi',type:'button',onclick:startDefi},
+  const defi=el('button',{class:'qdefi',type:'button',onclick:startDefi},
     el('span',{class:'dice','aria-hidden':'true'},ico(DICE)),
-    el('span',{class:'txt'},el('span',{class:'t'},'Défi aléatoire'),el('span',{class:'s'},'10 questions au hasard dans tous les quiz, différentes à chaque fois')),
-    plainPill(bd,10)));
-  blocks.push(el('p',{class:'section-t'},'Les bases de l’éco'));
-  const list=el('ul',{class:'themes'});
-  rest.forEach((z,i)=>{const best=getBest(z.id);
-    list.append(el('li',{},el('button',{class:'theme',type:'button',style:cvar(z.color),onclick:()=>start(z)},
-      el('span',{class:'chip'+(z.color==='amber'?' dark':'')},String(i+1)),
-      el('span',{class:'txt'},el('span',{class:'t'},z.title),el('span',{class:'s'},z.sub)),
-      plainPill(best,z.questions.length))))});
-  blocks.push(list);
+    el('span',{class:'qdt'},el('b',{},'Défi aléatoire'),el('small',{},bd==null?'10 questions au hasard, dans tous les thèmes':'Ton record : '+bd+'/10')),
+    el('span',{class:'qgo'},'Go →'));
+  const tile=(z,bg)=>{const best=getBest(z.id);return el('button',{class:'qtile',type:'button',style:'background:'+bg,onclick:()=>start(z)},el('span',{},nice(z)),el('b',{},best==null?'→':best+'/'+z.questions.length))};
+  const g1=el('div',{class:'qgrid'});sq.forEach(z=>g1.append(tile(z,SC[z.id]||z.bg||'#fff')));
+  const rest=QUIZZES.filter(z=>!sq.includes(z));
+  const g2=el('div',{class:'qgrid'});rest.forEach(z=>g2.append(tile(z,'#fff')));
+  const blocks=[intro,el('div',{},car,dots),defi,el('p',{class:'section-t'},'Tous les thèmes'),g1];
+  if(rest.length)blocks.push(el('p',{class:'section-t'},'Les bases de l’éco'),g2);
   app.append(el('div',{style:'display:flex;flex-direction:column;gap:24px'},...blocks));
+  requestAnimationFrame(upd);
 }
 function plainPill(b,n){return b===undefined?null:el('span',{class:'best'},b+'/'+n)}
 function isSerie(z){return SERIES.some(sr=>sr.quiz===z.id)}
