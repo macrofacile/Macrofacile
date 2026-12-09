@@ -403,6 +403,12 @@ footer{font-weight:400;color:#4A4A4A}
 .scv:hover .cf i{background:#FFD166;transform:scale(1.15)}
 .scv .cf i{transition:transform .18s ease,background-color .18s ease}
 }
+.qrec{display:inline-flex;flex-direction:column;align-items:flex-start;background:#fff;border:2.5px solid var(--edge);border-radius:14px;box-shadow:3px 4px 0 var(--edge);padding:5px 12px 7px;transform:rotate(-2deg);line-height:1}
+.qrec small{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#666;margin-bottom:3px}
+.qrec b{font-size:24px;font-weight:700}
+.qrec.full{background:#7FDDB5}.qrec.full small{color:#121212}
+.qtile .qtsc{background:#fff;border:2px solid var(--edge);border-radius:999px;padding:2px 9px 4px;font-size:13px}
+.qtile .qtsc.full{background:#7FDDB5}
 </style>
 
 <div class="wrap">
@@ -710,7 +716,7 @@ function home(){
       k===0?el('span',{class:'qnew'},'Nouveau'):null,
       el('span',{class:'qt'},nice(z).toUpperCase()),
       el('span',{class:'qq'},el('small',{},'Question 1'),'« '+q0+' »'),
-      el('span',{class:'qf'},el('span',{class:'qm'},best==null?z.questions.length+' questions':'Ton record : '+best+'/'+z.questions.length),el('span',{class:'qgo'},best==null?'Jouer →':'Rejouer →')));
+      el('span',{class:'qf'},best==null?el('span',{class:'qm'},z.questions.length+' questions'):el('span',{class:'qrec'+(best===z.questions.length?' full':'')},el('small',{},best===z.questions.length?'★ Parfait':'Ton record'),el('b',{},best+'/'+z.questions.length)),el('span',{class:'qgo'},best==null?'Jouer →':'Rejouer →')));
     car.append(c);dots.append(el('i',{}))});
   const upd=()=>{const w=car.firstChild?car.firstChild.offsetWidth+16:1;const k=Math.round(car.scrollLeft/w);[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===k))};
   car.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
@@ -719,7 +725,7 @@ function home(){
     el('span',{class:'dice','aria-hidden':'true'},ico(DICE)),
     el('span',{class:'qdt'},el('b',{},'Défi aléatoire'),el('small',{},bd==null?'10 questions au hasard, dans tous les thèmes':'Ton record : '+bd+'/10')),
     el('span',{class:'qgo'},'Go →'));
-  const tile=(z,bg)=>{const best=getBest(z.id);return el('button',{class:'qtile',type:'button',style:'background:'+bg,onclick:()=>start(z)},el('span',{},nice(z)),el('b',{},best==null?'→':best+'/'+z.questions.length))};
+  const tile=(z,bg)=>{const best=getBest(z.id);return el('button',{class:'qtile',type:'button',style:'background:'+bg,onclick:()=>start(z)},el('span',{},nice(z)),best==null?el('b',{},'→'):el('b',{class:'qtsc'+(best===z.questions.length?' full':'')},best+'/'+z.questions.length))};
   const g1=el('div',{class:'qgrid'});sq.forEach(z=>g1.append(tile(z,SC[z.id]||z.bg||'#fff')));
   const rest=QUIZZES.filter(z=>!sq.includes(z));
   const g2=el('div',{class:'qgrid'});rest.forEach(z=>g2.append(tile(z,'#fff')));
