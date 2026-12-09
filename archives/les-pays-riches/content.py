@@ -342,6 +342,51 @@ P['p2'] = [
 <p class="big" style="font-size:50px">Accumuler des machines<br><span class="hl">finit par plafonner</span></p>
 {row('usine','Plus de capital','une croissance qui ralentit',OP)}
 {row('up','Le progrès technique','une croissance qui peut durer',GP)}
-{nextpost('B','Bonus').replace('Partie B/2','Bonus')}</div>''', F(7)),
+{nextpost('B','Pourquoi la France grandit lentement ?').replace('Partie B/2','Bonus')}</div>''', F(7)),
 ]
 
+
+# ---------- BONUS ----------
+GROW = ('<svg width="{w}" viewBox="0 0 560 300" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">'
+ + ''.join(f'<rect x="{x}" y="{250-h}" width="120" height="{h}" rx="10" fill="{c}"/>' + T(x+60,238-h,v,34) + T(x+60,290,n,30) for x,h,c,v,n in ((40,30,'#CDE6FF','≈ 1 %','France'),(220,130,'#FFB870','≈ 5 %','Chine'),(400,180,'#7FDDB5','≈ 7 %','Inde')))
+ + '<path d="M20 250 H540"/></svg>')
+DOTS = ('<svg width="{w}" viewBox="0 0 560 250" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">'
+ '<path d="M30 220 H540 M30 220 V20"/><path d="M30 210 C120 130 200 80 300 66 C380 56 450 54 530 54" stroke="#7FDDB5" stroke-width="10"/>'
+ '<path d="M30 46 H540" stroke="#FF6B6B" stroke-width="5" stroke-dasharray="14 12"/>'
+ '<circle cx="90" cy="160" r="18" fill="#7FDDB5"/><circle cx="470" cy="56" r="18" fill="#CDE6FF"/>'
+ + T(130,200,'Inde',30) + T(470,110,'France',30) + T(430,34,'le plafond',26,'#FF6B6B') + '</svg>')
+COPY = ('<svg width="{w}" viewBox="0 0 560 210" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">'
+ '<rect x="40" y="40" width="150" height="130" rx="18" fill="#FFB870"/><rect x="64" y="76" width="102" height="72" rx="10" fill="#FFE0B8"/>' + T(115,200,'inventé',28)
+ + harrow(230,105) + '<rect x="330" y="40" width="150" height="130" rx="18" fill="#FFB870"/><rect x="354" y="76" width="102" height="72" rx="10" fill="#FFE0B8"/>' + T(405,200,'copié',28)
+ + '<circle cx="500" cy="44" r="30" fill="#7FDDB5"/><path d="M486 44 l10 10 l18 -20" stroke-width="5"/></svg>')
+BULB = ('<svg width="{w}" viewBox="0 0 300 230" fill="none" stroke="#121212" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">'
+ '<path d="M150 30 C100 30 74 70 80 106 C84 132 106 146 112 170 H188 C194 146 216 132 220 106 C226 70 200 30 150 30 Z" fill="#FFD166"/>'
+ '<path d="M116 190 H184 M124 210 H176" /><path d="M126 140 L138 100 L150 128 L162 100 L174 140" stroke-width="5"/>'
+ '<path d="M50 50 l-20 -14 M250 50 l20 -14 M40 110 h-24 M260 110 h24" stroke="#FFD166" stroke-width="8"/></svg>')
+F = lambda n, t=6: foot('', n, t, bonus=True)
+P['bonus'] = [
+ cover(0, 'Pourquoi la France<br>grandit lentement ?', dark=True).replace('white-space:nowrap">Pourquoi','white-space:normal;text-align:center">Pourquoi'),
+ slide(f'''<div class="tag">Le constat</div><div class="mid" style="gap:50px;margin:auto 0">
+{ill(GROW.format(w=640),0,0)}
+<p class="big" style="font-size:50px">Ces dernières années,<br>la France grandit <span class="hl">d'environ 1 % par an</span></p>
+{row('monde',"L'Inde et la Chine vont bien plus vite","5 à 7 fois plus vite",OP)}</div>''', F(2)),
+ slide(f'''<div class="tag">Rappel : le plafond</div><div class="mid" style="gap:50px;margin:auto 0">
+{ill(DOTS.format(w=720),0,0)}
+<p class="big" style="font-size:48px">La France a déjà<br><span class="hl">beaucoup de « fours »</span></p>
+{row('usine','Usines, routes, ordinateurs…','chaque machine en plus rapporte peu',BP)}</div>''', F(3)),
+ slide(f'''<div class="tag">Les pays pauvres rattrapent vite</div><div class="mid" style="gap:44px;margin:auto 0">
+{ill(COPY.format(w=680),0,0)}
+{row('cle',"Ils ont peu de machines","chaque machine en plus rapporte beaucoup",GP)}
+{row('etoile',"Ils copient ce qui existe déjà","pas besoin de tout inventer",OP)}
+{result('→ rattraper, ça va vite')}</div>''', F(4)),
+ slide(f'''<div class="tag">Pour la France : le progrès</div><div class="mid" style="gap:44px;margin:auto 0">
+{ill(BULB.format(w=380),0,0)}
+<p class="big" style="font-size:48px">Pour grandir, il faut<br><span class="hl">inventer du nouveau</span></p>
+{row('up',"Inventer, c'est plus lent que copier",'nouvelles machines, nouvelles idées, IA…',BP)}</div>''', F(5)),
+ slide(f'''<div class="tag">À retenir</div><div class="mid" style="gap:36px;margin:auto 0">
+{ill(GROW.format(w=420),0,0)}
+<p class="big" style="font-size:50px">Un pays riche grandit<br><span class="hl">moins vite qu'un pays pauvre</span></p>
+{row('etat','Les pays pauvres rattrapent','ils copient → ça va vite',GP)}
+{row('up','Les pays riches inventent','ça prend plus de temps',BP)}
+{quizblock}</div>''', F(6)),
+]
