@@ -439,6 +439,14 @@ footer{font-weight:400;color:#4A4A4A}
 .lazb.off{display:none}
 @media (max-width:600px){.lwrap .center .lede,.lwrap .center .eyebrow{display:none}.lwrap{gap:16px}.lfc{padding:13px 14px}.lfc h4{font-size:19px}.lfc p{font-size:15px;margin-top:6px}.lex{font-size:14px;padding:8px 10px;margin-top:8px}.llt{font-size:22px;margin-top:6px}}
 @media (min-width:700px){.laz{flex-wrap:wrap;overflow:visible}.lazb.off{display:grid}}
+@media (max-width:699px){
+.laz{-webkit-mask-image:linear-gradient(to right,#000 78%,transparent);mask-image:linear-gradient(to right,#000 78%,transparent);padding-right:40px}
+.laz.end{-webkit-mask-image:none;mask-image:none}
+.lazhint{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#777;margin:-4px 0 0 2px}
+.lazhint svg{animation:lzh 1.4s ease-in-out infinite}
+@keyframes lzh{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+}
+@media (min-width:700px){.lazhint{display:none}}
 </style>
 
 <div class="wrap">
@@ -850,7 +858,7 @@ function lexique(){
     const others=t?LEXIQUE.filter(x=>!norm(x.w).startsWith(t)&&(norm(x.w).includes(t)||norm(x.def).includes(t))).sort(az):[];
     const f=first.concat(others);
     count.textContent=f.length+(f.length>1?' mots':' mot'); list.innerHTML='';
-    letters.style.display=t?'none':'';
+    letters.style.display=t?'none':'';if(typeof hint!=='undefined')hint.style.display=t?'none':'';
     if(!f.length){list.append(el('p',{class:'empty'},'Pas encore ce mot dans le lexique. Il arrive bientôt !'));return}
     let last='';
     f.forEach((x,i)=>{
@@ -859,7 +867,9 @@ function lexique(){
       list.append(fiche(x))});
   }
   input.addEventListener('input',render);
-  app.append(el('div',{class:'lwrap'},intro,el('section',{class:'card lsearch'},input,letters,count),motj,list));
+  const hint=el('p',{class:'lazhint'},'Glisse pour voir toutes les lettres');hint.insertAdjacentHTML('beforeend','<svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="#777" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h15M11 1l5 5-5 5"/></svg>');
+  letters.addEventListener('scroll',()=>{const e=letters.scrollLeft+letters.clientWidth>=letters.scrollWidth-4;letters.classList.toggle('end',e);if(letters.scrollLeft>10)hint.style.visibility='hidden'},{passive:true});
+  app.append(el('div',{class:'lwrap'},intro,el('section',{class:'card lsearch'},input,letters,hint,count),motj,list));
   render(); window.scrollTo({top:0});
 }
 homeBtn.addEventListener('click',home);
