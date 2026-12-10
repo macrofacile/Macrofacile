@@ -426,6 +426,36 @@ footer{font-weight:400;color:#4A4A4A}
 .qrec.full{background:#7FDDB5}.qrec.full small{color:#121212}
 .qtile .qtsc{background:#fff;border:2px solid var(--edge);border-radius:999px;padding:2px 9px 4px;font-size:13px}
 .qtile .qtsc.full{background:#7FDDB5}
+.lmotj{background:#121212;color:#fff;border-radius:22px;box-shadow:4px 6px 0 #FFD166;padding:22px 20px}
+.lmotj small{color:#FFD166;font-weight:700;font-size:13px;letter-spacing:.6px;text-transform:uppercase}
+.lmotj h3{font-family:var(--display);font-size:clamp(26px,7vw,34px);margin:8px 0 10px;line-height:1.1}
+.lmotj p{font-size:16px;color:#ddd;line-height:1.45;margin:0}.lmotj .lex{margin-top:12px;background:#2a2a2a;color:#fff}
+.laz{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.lazb{all:unset;box-sizing:border-box;cursor:pointer;width:36px;height:36px;border-radius:11px;border:2px solid var(--edge);background:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;box-shadow:0 2px 0 var(--edge);transition:transform .15s,background-color .15s}
+.lazb.off{opacity:.25;border-style:dashed;box-shadow:none;cursor:default}
+@media (hover:hover){.lazb:not(.off):hover{background:#121212;color:#FFD166;transform:translateY(-2px)}}
+.llist{display:flex;flex-direction:column;gap:14px}
+.llt{font-family:var(--display);font-weight:700;font-size:26px;margin:10px 0 -2px 4px;scroll-margin-top:16px}
+.lfc{background:#fff;border:2.5px solid var(--edge);border-radius:18px;box-shadow:0 4px 0 var(--edge);padding:16px 16px 16px}
+.lfc h4{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:0;font-family:var(--display);font-size:21px;line-height:1.15}
+.ltag{all:unset;cursor:pointer;flex:none;font-family:inherit;font-size:12px;font-weight:700;border:2px solid var(--edge);border-radius:999px;padding:3px 10px 5px;white-space:nowrap;transition:transform .15s}
+@media (hover:hover){.ltag:hover{transform:translateY(-2px)}}
+.lfc p{font-size:15.5px;color:#444;margin:8px 0 0;line-height:1.45}
+.lex{margin-top:10px;background:#FFF4D1;border-radius:12px;padding:9px 11px;font-size:14.5px;color:#121212;line-height:1.4}
+.lwrap{display:flex;flex-direction:column;gap:20px}
+.lmotj{padding:14px 16px}
+.lmh{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lmh small{display:block;color:#FFD166;font-weight:700;font-size:12px;letter-spacing:.6px;text-transform:uppercase}
+.lmh b{display:block;font-family:var(--display);font-size:22px;margin-top:2px;line-height:1.15}
+.lmh i{font-style:normal;flex:none;background:#FFD166;color:#121212;border-radius:999px;padding:6px 14px 8px;font-weight:700;font-size:14px}
+.lmb{display:none;margin-top:10px}.lmotj.open .lmb{display:block}
+.lsearch{gap:12px}
+.laz{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -6px;padding:2px 6px 6px;-webkit-overflow-scrolling:touch}
+.laz::-webkit-scrollbar{display:none}
+.lazb{flex:none}
+.lazb.off{display:none}
+@media (max-width:600px){.lwrap .center .lede,.lwrap .center .eyebrow{display:none}.lwrap{gap:16px}.lfc{padding:13px 14px}.lfc h4{font-size:19px}.lfc p{font-size:15px;margin-top:6px}.lex{font-size:14px;padding:8px 10px;margin-top:8px}.llt{font-size:22px;margin-top:6px}}
+@media (min-width:700px){.laz{flex-wrap:wrap;overflow:visible}.lazb.off{display:grid}}
 </style>
 </head>
 <body>
@@ -805,35 +835,51 @@ function confetti(){
     c.style.animationDuration=(2.2+Math.random()*2)+'s';c.style.animationDelay=(Math.random()*.8)+'s';c.style.transform='rotate('+(Math.random()*360)+'deg)';box.append(c)}
   document.body.append(box); setTimeout(()=>box.remove(),5200);
 }
+const LEXTHEME={"PIB (produit intérieur brut)": "pib", "Bien final": "pib", "Consommation intermédiaire": "pib", "Valeur ajoutée": "pib", "Revenus distribués": "pib", "PIB nominal": "pib", "PIB réel": "pib", "Revenu disponible": "demande", "Dépenses publiques": "demande", "Exportations": "demande", "Importations": "demande", "Balance commerciale": "demande", "Excédent / déficit commercial": "demande", "Variation des stocks": "demande", "Prestations sociales": "demande", "Investissement": "demande", "Épargne": "demande", "Monnaie": "monnaie", "Troc": "monnaie", "Crédit": "monnaie", "Intérêts": "monnaie", "Politique budgétaire": "croissance", "Variable exogène": "croissance", "Relance": "croissance", "BCE (Banque centrale européenne)": "croissance", "Politique monétaire": "croissance", "Chômage partiel": "croissance", "Impôts et taxes": "croissance", "Budget de l’État": "croissance", "Déficit": "croissance", "Dette publique": "croissance", "Taux d’intérêt": "croissance", "Dépôts": "banques", "Livret d’épargne": "banques", "Fonds propres": "banques", "Panique bancaire": "banques", "Illiquide": "banques", "Insolvable": "banques", "Faillite": "banques", "Garantie des dépôts": "banques", "Subprimes": "banques", "Titrisation": "banques", "Banque centrale": "banques", "Salaire": "salaires", "Salaire réel": "salaires", "SMIC": "salaires", "Syndicat": "salaires", "Taux de chômage": "salaires", "Population active": "salaires", "Marge": "salaires", "Chômage": "salaires", "Inflation": "inflation", "Déflation": "inflation", "Pouvoir d’achat": "inflation", "PIB par habitant": "paysriches", "Capital": "paysriches", "Capital humain": "paysriches", "Progrès technique": "paysriches", "Croissance": "paysriches"};
 function lexique(){
   state=null; setTab('lex'); app.innerHTML='';
   const norm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const az=(a,b)=>a.w.localeCompare(b.w,'fr');
   const intro=el('section',{class:'center'},el('span',{class:'eyebrow'},'Le lexique'),title('Tous les mots de ','l’éco'),
-    el('p',{class:'lede'},'Tape un mot pour trouver sa définition.'));
+    el('p',{class:'lede'},LEXIQUE.length+' mots expliqués simplement, avec un exemple.'));
+  const d=new Date();const day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+  const wd=LEXIQUE.slice().sort(az)[(day*7)%LEXIQUE.length];
+  const mb=el('div',{class:'lmb'},el('p',{},wd.def),el('div',{class:'lex'},wd.ex));
+  const mh=el('button',{class:'lmh',type:'button','aria-expanded':'false'},el('span',{},el('small',{},'★ Mot du jour'),el('b',{},wd.w)),el('i',{},'Voir'));
+  const motj=el('section',{class:'lmotj'},mh,mb);
+  mh.addEventListener('click',()=>{const o=motj.classList.toggle('open');mh.setAttribute('aria-expanded',o?'true':'false');mh.lastChild.textContent=o?'Fermer':'Voir'});
   const input=el('input',{class:'search',id:'search',type:'search',placeholder:'Cherche un mot…','aria-label':'Chercher un mot'});
-  const count=el('p',{class:'count'}), list=el('div',{style:'display:flex;flex-direction:column;gap:12px'});
+  const count=el('p',{class:'count'});
+  const letters=el('nav',{class:'laz','aria-label':'Aller à une lettre'});
+  const list=el('div',{class:'llist'});
+  const L1=w=>norm(w)[0].toUpperCase();
+  const have=new Set(LEXIQUE.map(x=>L1(x.w)));
+  'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l=>{
+    const b=el('button',{class:'lazb'+(have.has(l)?'':' off'),type:'button'},l);if(!have.has(l))b.disabled=true;
+    if(have.has(l))b.addEventListener('click',()=>{input.value='';render();const tg=document.getElementById('lt-'+l);if(tg){const y=tg.getBoundingClientRect().top+window.scrollY-16;window.scrollTo({top:y,behavior:'smooth'})}});
+    letters.append(b)});
+  function fiche(x){
+    const th=LEXTHEME[x.w],sr=th?SERIES.find(s=>s.id===th):null;
+    const h=el('h4',{},el('span',{},x.w));
+    if(sr){const tag=el('button',{class:'ltag',type:'button',style:'background:'+(SCOL[sr.id]||'#fff')},sr.title);tag.addEventListener('click',()=>serie(sr));h.append(tag)}
+    return el('article',{class:'lfc'},h,el('p',{},x.def),el('div',{class:'lex'},x.ex));
+  }
   function render(){
     const t=norm(input.value.trim());
-    const az=(a,b)=>a.w.localeCompare(b.w,'fr');
     const first=LEXIQUE.filter(x=>!t||norm(x.w).startsWith(t)).sort(az);
     const others=t?LEXIQUE.filter(x=>!norm(x.w).startsWith(t)&&(norm(x.w).includes(t)||norm(x.def).includes(t))).sort(az):[];
     const f=first.concat(others);
     count.textContent=f.length+(f.length>1?' mots':' mot'); list.innerHTML='';
+    letters.style.display=t?'none':'';
     if(!f.length){list.append(el('p',{class:'empty'},'Pas encore ce mot dans le lexique. Il arrive bientôt !'));return}
     let last='';
     f.forEach((x,i)=>{
-      if(i===first.length&&others.length){list.append(el('p',{class:'letter'},first.length?'Autres mots qui en parlent':'Mots qui en parlent'));last='*'}
-      const l=norm(x.w)[0].toUpperCase(); if(i<first.length&&l!==last){list.append(el('p',{class:'letter'},l));last=l}
-      const openIt=(t&&norm(x.w)===t)||f.length===1;
-      const art=el('article',{class:'word'+(openIt?' open':'')});
-      const ch=el('span',{class:'wchev','aria-hidden':'true'});ch.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
-      const tg=el('button',{class:'wtog',type:'button','aria-expanded':openIt?'true':'false'},el('span',{class:'w'},x.w),ch);
-      tg.addEventListener('click',()=>{const o=art.classList.toggle('open');tg.setAttribute('aria-expanded',o?'true':'false')});
-      art.append(tg,el('div',{class:'wbody'},el('p',{class:'def'},x.def),el('p',{class:'ex'},x.ex)));
-      list.append(art)});
+      if(i===first.length&&others.length){list.append(el('p',{class:'llt'},first.length?'Autres mots qui en parlent':'Mots qui en parlent'));last='*'}
+      const l=L1(x.w); if(i<first.length&&l!==last){list.append(el('p',{class:'llt',id:t?null:'lt-'+l},l));last=l}
+      list.append(fiche(x))});
   }
   input.addEventListener('input',render);
-  app.append(el('div',{style:'display:flex;flex-direction:column;gap:24px'},intro,el('section',{class:'card'},input,count,list)));
+  app.append(el('div',{class:'lwrap'},intro,el('section',{class:'card lsearch'},input,letters,count),motj,list));
   render(); window.scrollTo({top:0});
 }
 homeBtn.addEventListener('click',home);
