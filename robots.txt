@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /modeles/
+Disallow: /archives/
+
+Sitemap: https://macrofacile.fr/sitemap.xml
