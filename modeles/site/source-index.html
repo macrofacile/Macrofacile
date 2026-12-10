@@ -557,6 +557,15 @@ footer{font-weight:400;color:#4A4A4A}
 .fpop a.btn{text-decoration:none}
 .fpop img{width:100%;border-radius:14px;border:2.5px solid var(--edge)}
 .fpop .fhint{font-size:14px;color:#4A4A4A;text-align:center;margin:0}
+
+/* --- animations */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .55s cubic-bezier(.34,1.4,.64,1)}
+.rv.in{opacity:1;transform:none}
+.opt.right{animation:okBounce .5s cubic-bezier(.34,1.8,.64,1)}
+.opt.wrong{animation:koShake .45s ease}
+@keyframes okBounce{0%{transform:scale(1)}40%{transform:scale(1.05) translateY(-3px)}100%{transform:none}}
+@keyframes koShake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.opt.right,.opt.wrong{animation:none}}
 .snext{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:12px;border:2.5px solid var(--edge);border-radius:20px;box-shadow:4px 6px 0 var(--edge);padding:16px 18px;background:#fff;transition:transform .15s}
 .snext small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;background:#121212;color:#fff;border-radius:6px;padding:3px 8px 4px}
 .snext b{flex:1;font-family:var(--display);font-size:20px}.snext i{font-style:normal;font-size:22px;font-weight:700}
@@ -910,7 +919,7 @@ function resultNiveau(){
     el('div',{class:'scorebox'+(score===n?' win':'')},el('div',{class:'score'},String(score),el('small',{},'/'+n))),
     el('p',{class:'verdict'},v),recBtn,ul,
     el('div',{class:'actions'},el('button',{class:'btn ghost',type:'button',onclick:startNiveau},'Recommencer'),el('button',{class:'btn primary',type:'button',onclick:series},'Toutes les séries →')));
-  app.append(card);window.scrollTo({top:0});if(score===n)confetti();
+  app.append(card);window.scrollTo({top:0});scoreAnim();if(score===n)confetti();
 }
 // --- fiche à télécharger
 async function ficheCanvas(sr){
@@ -956,6 +965,26 @@ async function ficheDl(sr){
       el('p',{class:'fhint'},'Sur téléphone : appui long sur l’image → Enregistrer')));
   document.body.append(pop);
 }
+
+// --- animations : apparition au scroll + chiffres qui défilent
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(node,txt,dur=900){
+  const m=txt.match(/^([−-]?)(\d+)(?:,(\d+))?(.*)$/);if(!m||RM){node.textContent=txt;return}
+  const sign=m[1],dec=m[3]?m[3].length:0,target=parseFloat(m[2]+'.'+(m[3]||0)),rest=m[4];const t0=performance.now();
+  const f=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);const v=(target*e).toFixed(dec).replace('.',',');node.textContent=sign+v+rest;if(k<1)requestAnimationFrame(f)};
+  node.textContent=sign+(0).toFixed(dec).replace('.',',')+rest;requestAnimationFrame(f);
+}
+const REVIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;REVIO.unobserve(t);
+  if(t.classList.contains('rv'))t.classList.add('in');
+  if(t.dataset.count){const v=t.dataset.count;delete t.dataset.count;countUp(t,v)}}),{threshold:.12}):null;
+function reveal(){
+  if(!REVIO||RM)return;
+  app.querySelectorAll('#app > div > *, #app > section, .sst, .lfc, .aqi, .acard').forEach((n,i)=>{if(n.classList.contains('rv'))return;n.classList.add('rv');REVIO.observe(n)});
+  app.querySelectorAll('.anum').forEach(n=>{if(n.dataset.done)return;n.dataset.done=1;n.dataset.count=n.textContent;REVIO.observe(n)});
+}
+new MutationObserver(()=>{clearTimeout(reveal._t);reveal._t=setTimeout(reveal,0)}).observe(app,{childList:true});
+function scoreAnim(){const sc=app.querySelector('.score');if(!sc||RM)return;const tn=sc.firstChild;if(!tn||tn.nodeType!==3)return;const target=parseInt(tn.textContent,10);if(!(target>0))return;
+  let v=0;tn.textContent='0';const step=Math.max(70,600/target);const it=setInterval(()=>{v++;tn.textContent=String(v);if(v>=target)clearInterval(it)},step)}
 function accueil(){
   state=null; setTab('accueil'); app.innerHTML='';
   const hero=el('section',{class:'dhero'},
@@ -1049,7 +1078,7 @@ function result(){
     (z.featured&&INSTA_URL)?(()=>{const a=el('a',{class:'btn ghost insta',href:INSTA_URL,target:'_blank',rel:'noopener'});a.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor"/></svg><span>Revoir la série sur Insta</span>';return a})():null);
   if(missed.length){const ul=el('ul',{class:'review'});missed.forEach(({q})=>ul.append(el('li',{},el('b',{},q.q),el('span',{class:'miss'},'→ '+q.o[q.a]),el('br'),linkify(q.e))));
     card.append(el('h2',{style:'align-self:flex-start'},'À revoir'),ul)}
-  app.append(card); window.scrollTo({top:0});
+  app.append(card); window.scrollTo({top:0});scoreAnim();
   if(score===n)confetti();
 }
 function confetti(){
