@@ -447,6 +447,26 @@ footer{font-weight:400;color:#4A4A4A}
 @keyframes lzh{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
 }
 @media (min-width:700px){.lazhint{display:none}}
+.askbox{display:flex;flex-direction:column;gap:14px}
+.albl{font-family:var(--display);font-weight:700;font-size:18px}
+.aq{font:inherit;font-size:16px;line-height:1.4;border:2.5px solid var(--edge);border-radius:18px;padding:14px 16px;resize:vertical;min-height:96px;background:#fff;box-shadow:0 3px 0 var(--edge);outline:none}
+.aq:focus{box-shadow:0 3px 0 var(--edge),0 0 0 4px #FFD16699}
+.asug{display:flex;flex-direction:column;gap:10px}.asug:empty{display:none}
+.asugt{font-size:14px;font-weight:600;color:#555;margin:2px 0 0}
+.asw{all:unset;cursor:pointer;box-sizing:border-box;display:block;background:#FFF4D1;border:2px solid var(--edge);border-radius:14px;padding:10px 12px}
+.asw b{display:block;font-size:16px}.asw span{display:block;font-size:13.5px;color:#444;margin-top:3px;line-height:1.35}
+.ass{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:10px;border:2px solid var(--edge);border-radius:14px;padding:10px 12px;box-shadow:0 3px 0 var(--edge)}
+.ass small{font-size:11px;font-weight:700;text-transform:uppercase;background:#121212;color:#fff;border-radius:6px;padding:2px 6px 3px}.ass b{flex:1;font-size:16px}.ass i{font-style:normal;font-size:18px}
+.anote{display:none;font-size:13.5px;color:#1E7A4C;font-weight:600;text-align:center;margin:-4px 0 0}.anote.on{display:block}
+.aqgrid{display:flex;flex-direction:column;gap:10px}
+.aqi{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:12px;background:#fff;border:2.5px solid var(--edge);border-radius:16px;box-shadow:0 3px 0 var(--edge);padding:12px 14px;font-weight:600;font-size:15.5px;transition:transform .15s}
+.aqi .dot{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--edge)}.aqi span:nth-child(2){flex:1}.aqi i{font-style:normal;font-size:18px}
+@media (hover:hover){.aqi:hover,.ass:hover{transform:translateY(-2px)}}
+@media (min-width:700px){.aqgrid{display:grid;grid-template-columns:1fr 1fr}}
+.awrap{display:flex;flex-direction:column;gap:26px}
+.aqi .aqt{flex:1;display:flex;flex-direction:column}.aqi .aqt b{font-size:15.5px}.aqi .aqt small{font-size:13px;font-weight:500;color:#666;margin-top:1px}
+@media (max-width:600px){.awrap .center .lede,.awrap .center .eyebrow{display:none}.awrap{gap:18px}.askbox .albl{display:none}}
+.aalr{display:flex;flex-direction:column;gap:16px}.aalr .section-t{margin:0}
 </style>
 
 <div class="wrap">
@@ -656,15 +676,34 @@ function serie(sr){
 }
 function ask2(){
   state=null; setTab('ask'); app.innerHTML='';
-  const intro=el('section',{class:'center'},el('span',{class:'eyebrow'},'Une question ?'),title('Une notion pas claire ? ','Demande !'),
-    el('p',{class:'lede'},'Écris-moi en message privé sur Instagram. Les questions reviennent souvent dans les prochains posts.'));
-  const dm=el('a',{class:'btn primary insta big-cta',href:'https://ig.me/m/macrofacile',target:'_blank',rel:'noopener'});dm.innerHTML=IGSVG+'<span>Envoyer un message</span>';
-  const tips=el('ul',{class:'tips'},
-    el('li',{},el('b',{},'Dis quelle notion'),' → par exemple « la valeur ajoutée »'),
-    el('li',{},el('b',{},'Dis ce qui bloque'),' → une phrase, un chiffre, un exemple'),
-    el('li',{},el('b',{},'Avant d’écrire'),' → jette un œil au ',el('button',{class:'linkbtn',type:'button',onclick:()=>lexique()},'lexique'),', la réponse y est peut-être'));
-  app.append(el('div',{style:'display:flex;flex-direction:column;gap:28px'},intro,
-    el('section',{class:'card center askcard'},dm,tips))); window.scrollTo({top:0});
+  const norm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const intro=el('section',{class:'center'},el('span',{class:'eyebrow'},'Une question ?'),title('Une notion pas claire ? ','Demande !'),
+    el('p',{class:'lede'},'Écris ta question, on regarde si la réponse est déjà sur le site, sinon tu me l’envoies sur Insta.'));
+  const ta=el('textarea',{class:'aq',rows:'3',placeholder:'Ex. : pourquoi les prix montent quand le chômage baisse ?','aria-label':'Ta question'});
+  const sug=el('div',{class:'asug'});
+  const send=el('button',{class:'btn primary insta big-cta',type:'button'});send.innerHTML=IGSVG+'<span>Envoyer sur Insta</span>';
+  const note=el('p',{class:'anote'},'Ta question est copiée : colle-la dans le message.');
+  send.addEventListener('click',async()=>{const q=ta.value.trim();if(q){try{await navigator.clipboard.writeText(q);note.classList.add('on')}catch(e){}}
+    window.open('https://ig.me/m/macrofacile','_blank','noopener')});
+  const STOP=new Set('les des une est pas que qui quoi pour dans avec sur par comment pourquoi quand quel quelle cest elle ils sont plus moins tout fait faire veut dire'.split(' '));
+  function suggest(){
+    const q=norm(ta.value);sug.innerHTML='';note.classList.remove('on');
+    const toks=q.split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!STOP.has(w));
+    if(!toks.length)return;
+    const words=LEXIQUE.map(x=>{const n=norm(x.w);let s=0;toks.forEach(k=>{if(n.includes(k))s+=3;else if(norm(x.def).includes(k))s+=1});return [s,x]}).filter(a=>a[0]>=3).sort((a,b)=>b[0]-a[0]).slice(0,2).map(a=>a[1]);
+    const sers=SERIES.map(sr=>{const h=norm(sr.title+' '+(sr.tag||'')+' '+sr.parts.map(p=>p.t+' '+p.d+' '+p.k).join(' '));let s=0;toks.forEach(k=>{if(h.includes(k))s++});return [s,sr]}).filter(a=>a[0]>=Math.min(2,toks.length)).sort((a,b)=>b[0]-a[0]).slice(0,2).map(a=>a[1]);
+    if(!words.length&&!sers.length)return;
+    sug.append(el('p',{class:'asugt'},'La réponse est peut-être déjà ici :'));
+    words.forEach(x=>{const b=el('button',{class:'asw',type:'button'},el('b',{},x.w),el('span',{},x.def));b.addEventListener('click',()=>showWord(x.w));sug.append(b)});
+    sers.forEach(sr=>{const b=el('button',{class:'ass',type:'button',style:'background:'+(SCOL[sr.id]||'#fff')},el('small',{},'Série'),el('b',{},sr.title),el('i',{},'›'));b.addEventListener('click',()=>serie(sr));sug.append(b)});
+  }
+  ta.addEventListener('input',()=>{clearTimeout(ta._t);ta._t=setTimeout(suggest,200)});
+  const box=el('section',{class:'card askbox'},el('label',{class:'albl'},'Ta question'),ta,sug,send,note);
+  const already=el('section',{class:'aalr'},el('p',{class:'section-t'},'Déjà expliqué'));
+  const gl=el('div',{class:'aqgrid'});
+  SERIES.forEach(sr=>{const b=el('button',{class:'aqi',type:'button'},el('span',{class:'dot',style:'background:'+(SCOL[sr.id]||'#fff')}),el('span',{class:'aqt'},el('b',{},sr.title),el('small',{},sr.tag||'')),el('i',{},'›'));b.addEventListener('click',()=>serie(sr));gl.append(b)});
+  already.append(gl);
+  app.append(el('div',{class:'awrap'},intro,box,already)); window.scrollTo({top:0});
 }
 // --- mots cliquables
 function lexTerms(){
