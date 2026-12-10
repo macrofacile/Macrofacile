@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Quiz et lexique gratuits pour comprendre l’économie simplement. Par Macro facile !">
-<meta property="og:title" content="Macro facile ! L’économie, sans prise de tête">
-<meta property="og:description" content="Teste-toi sur l’économie : quiz, lexique et séries, expliqués simplement.">
+<meta property="og:title" content="Macro facile ! Apprendre l’économie, facilement">
+<meta property="og:description" content="Séries, quiz et lexique gratuits pour comprendre l’économie simplement.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://macrofacile.fr/">
 <meta property="og:image" content="https://macrofacile.fr/og-image.png">
@@ -540,6 +540,10 @@ footer{font-weight:400;color:#4A4A4A}
 @media (min-width:800px){.dhero{padding:48px 44px 40px}.dcta{max-width:460px}.dth{width:calc((100% - 60px)/6)}.drow{margin:0;padding:12px 4px}}
 .dhero h1{color:#fff!important}.dhero h1 span{color:#FFD166!important}.dth b{font-size:clamp(10px,2.9vw,13px)}
 @media (max-width:600px){.dhero{padding:24px 18px 20px;text-align:center}.dhero h1{font-size:7.4vw;line-height:1.12;white-space:nowrap}.dhero p{font-size:14.5px;margin:10px 0 18px}.dcta{justify-content:center}.d1,.d2{font-size:15px;padding:11px 8px 13px;min-width:0}}
+.snext{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:12px;border:2.5px solid var(--edge);border-radius:20px;box-shadow:4px 6px 0 var(--edge);padding:16px 18px;background:#fff;transition:transform .15s}
+.snext small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;background:#121212;color:#fff;border-radius:6px;padding:3px 8px 4px}
+.snext b{flex:1;font-family:var(--display);font-size:20px}.snext i{font-style:normal;font-size:22px;font-weight:700}
+@media (hover:hover){.snext:hover{transform:translate(-2px,-3px)}}
 </style>
 </head>
 <body>
@@ -652,7 +656,8 @@ const DICE='<svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><
 function ico(svg){const sp=document.createElement('span');sp.className='ico';sp.innerHTML=svg;return sp}
 const IGSVG='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor"/></svg>';
 const app=document.getElementById('app'), homeBtn=document.getElementById('homeBtn'), lexBtn=document.getElementById('lexBtn'), serBtn=document.getElementById('serBtn'), askBtn=document.getElementById('askBtn');
-function setTab(t){document.querySelectorAll('.confetti,.pop').forEach(x=>x.remove());document.body.dataset.tab=t;homeBtn.classList.toggle('active',t==='quiz');lexBtn.classList.toggle('active',t==='lex');serBtn.classList.toggle('active',t==='series');askBtn.classList.toggle('active',t==='ask')}
+function setTab(t){
+  if(['lex','ask','accueil'].includes(t))setHash('');document.querySelectorAll('.confetti,.pop').forEach(x=>x.remove());document.body.dataset.tab=t;homeBtn.classList.toggle('active',t==='quiz');lexBtn.classList.toggle('active',t==='lex');serBtn.classList.toggle('active',t==='series');askBtn.classList.toggle('active',t==='ask')}
 const K=['A','B','C','D'];
 const cvar=c=>'--c:var(--c-'+c+')';
 let state=null;
@@ -707,7 +712,7 @@ const SERIES=[
 const NEXT_SERIES='L’inflation';
 const SCOL={pib:'#BFDFFF',demande:'#DDF5B5',monnaie:'#FFE2EC',croissance:'#FFE2C6',banques:'#D3F4E6',salaires:'#FFC2B4',inflation:'#F6E27A',paysriches:'#C9D3FF'};
 function series(){
-  state=null; setTab('series'); app.innerHTML='';
+  state=null; setTab('series'); app.innerHTML=''; setHash('');
   const norm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
   const intro=el('section',{class:'center'},el('span',{class:'eyebrow'},'Les séries'),title('Toutes les ','séries'),
     el('p',{class:'lede'},'Touche une couverture pour revoir l’essentiel.'));
@@ -738,8 +743,13 @@ function series(){
   app.append(el('div',{style:'display:flex;flex-direction:column;gap:28px'},intro,el('section',{class:'card'},input,count),list));
   render(); window.scrollTo({top:0});
 }
+const SLUG={pib:'pib',demande:'demande',monnaie:'monnaie',croissance:'croissance',banques:'banques',salaires:'salaires',inflation:'inflation',paysriches:'pays-riches'};
+const setHash=h=>{try{history.replaceState(null,'',h?'#'+h:location.pathname)}catch(e){}};
+function nextSerie(sr){const i=SERIES.indexOf(sr);const n=i>0?SERIES[i-1]:null;
+  if(!n)return el('button',{class:'snext',type:'button',onclick:series},el('small',{},'Tu as tout vu !'),el('b',{},'Toutes les séries'),el('i',{},'→'));
+  return el('button',{class:'snext',type:'button',style:'background:'+(SCOL[n.id]||'#fff'),onclick:()=>serie(n)},el('small',{},'Série suivante'),el('b',{},n.title),el('i',{},'→'))}
 function serie(sr){
-  state=null; setTab('series'); app.innerHTML='';
+  state=null; setTab('series'); app.innerHTML=''; setHash(SLUG[sr.id]||sr.id);
   const q=QUIZZES.find(z=>z.id===sr.quiz);
   const back=el('button',{class:'btn ghost sback',type:'button',onclick:series},'← Toutes les séries');
   const hd=el('section',{class:'shd',style:'background:'+(SCOL[sr.id]||'#fff')},el('span',{class:'ct'},sr.title.toUpperCase()),el('span',{class:'cp'},sr.tag||''));
@@ -747,7 +757,7 @@ function serie(sr){
   sr.parts.forEach(pt=>tl.append(el('div',{class:'sst'},el('span',{class:'dot'},pt.n==='Bonus'?'B':pt.n),el('b',{},pt.t),el('p',{},pt.d),el('div',{class:'k'},'→ '+pt.k))));
   const ig=el('a',{class:'btn ghost insta',href:INSTA_URL,target:'_blank',rel:'noopener'});ig.innerHTML=IGSVG+'<span>Voir sur Insta</span>';
   app.append(el('div',{style:'display:flex;flex-direction:column;gap:26px'},back,hd,tl,
-    el('div',{class:'actions'},q?el('button',{class:'btn primary',type:'button',onclick:()=>start(q)},'Faire le quiz →'):null,ig)));
+    el('div',{class:'actions'},q?el('button',{class:'btn primary',type:'button',onclick:()=>start(q)},'Faire le quiz →'):null,ig),nextSerie(sr)));
   window.scrollTo({top:0});
 }
 function ask2(){
@@ -852,7 +862,7 @@ function accueil(){
   app.append(el('div',{class:'dwrap'},hero,last,motj,ig)); window.scrollTo({top:0});
 }
 function home(){
-  state=null; setTab('quiz'); app.innerHTML='';
+  state=null; setTab('quiz'); app.innerHTML=''; setHash('');
   const SC=typeof SCOL!=='undefined'?SCOL:{};
   const nice=z=>{const s=SERIES.find(sr=>sr.quiz===z.id);return s?s.title:z.title};
   const intro=el('section',{class:'center'},el('span',{class:'eyebrow'},'Les quiz'),title('Prêt à ','te tester ?'),
@@ -888,7 +898,8 @@ function plainPill(b,n){return b===undefined?null:el('span',{class:'best'},b+'/'
 function isSerie(z){return SERIES.some(sr=>sr.quiz===z.id)}
 function bestPill(b,n){if(b===undefined)return null;return b===n?el('span',{class:'best medal',title:'Badge : quiz réussi à 100 %'},ico(STAR),b+'/'+n):el('span',{class:'best'},b+'/'+n)}
 function shufQ(q){const idx=q.o.map((_,k)=>k);for(let k=idx.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[idx[k],idx[r]]=[idx[r],idx[k]]}return Object.assign({},q,{o:idx.map(k=>q.o[k]),a:idx.indexOf(q.a)})}
-function start(z0){const z=Object.assign({},z0,{questions:z0.questions.map(shufQ),__orig:z0});ONCE_SEEN=new Set();state={z,i:0,score:0,answers:[]};setTab('quiz');ask();window.scrollTo({top:0})}
+function start(z0){
+  {const o=arguments[0];if(o&&!o.random){const s=SERIES.find(x=>x.quiz===o.id);setHash('quiz-'+(s?(SLUG[s.id]||s.id):o.id))}}const z=Object.assign({},z0,{questions:z0.questions.map(shufQ),__orig:z0});ONCE_SEEN=new Set();state={z,i:0,score:0,answers:[]};setTab('quiz');ask();window.scrollTo({top:0})}
 function ask(){
   const {z,i}=state, item=z.questions[i]; app.innerHTML='';
   const pct=Math.round((i+1)/z.questions.length*100);
@@ -922,7 +933,7 @@ function result(){
     (score===n&&isSerie(z))?el('p',{class:'badgewin'},ico(STAR),'Badge débloqué : série '+z.title):null,
     el('div',{class:'actions'},
       el('button',{class:'btn ghost',type:'button',onclick:()=>z.random?startDefi():start(z.__orig||z)},z.random?'Nouveau défi':'Recommencer'),
-      (nextZ&&!z.featured&&!z.random)?el('button',{class:'btn primary',type:'button',onclick:()=>start(nextZ)},'Thème suivant : '+nextZ.title+' →'):el('button',{class:'btn primary',type:'button',onclick:home},'Tous les quiz →')),
+      (()=>{const o=z.__orig||z;const si=SERIES.findIndex(s=>s.quiz===o.id);if(si>=0){const ns=SERIES[si-1];const nq=ns?QUIZZES.find(q=>q.id===ns.quiz):null;return nq?el('button',{class:'btn primary',type:'button',onclick:()=>start(nq)},'Quiz suivant : '+ns.title+' →'):el('button',{class:'btn primary',type:'button',onclick:home},'Tous les quiz →')}return (nextZ&&!z.random&&!SERIES.some(s=>s.quiz===nextZ.id))?el('button',{class:'btn primary',type:'button',onclick:()=>start(nextZ)},'Thème suivant : '+nextZ.title+' →'):el('button',{class:'btn primary',type:'button',onclick:home},'Tous les quiz →')})()),
     (z.featured&&INSTA_URL)?(()=>{const a=el('a',{class:'btn ghost insta',href:INSTA_URL,target:'_blank',rel:'noopener'});a.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor"/></svg><span>Revoir la série sur Insta</span>';return a})():null);
   if(missed.length){const ul=el('ul',{class:'review'});missed.forEach(({q})=>ul.append(el('li',{},el('b',{},q.q),el('span',{class:'miss'},'→ '+q.o[q.a]),el('br'),linkify(q.e))));
     card.append(el('h2',{style:'align-self:flex-start'},'À revoir'),ul)}
@@ -989,7 +1000,11 @@ document.getElementById('logoBtn').addEventListener('click',accueil);
 lexBtn.addEventListener('click',()=>lexique());
 serBtn.addEventListener('click',series);
 askBtn.addEventListener('click',ask2);
-accueil();
+(function route(){const h=decodeURIComponent(location.hash.slice(1));const inv={};Object.keys(SLUG).forEach(k=>inv[SLUG[k]]=k);
+  if(h.startsWith('quiz-')){const k=h.slice(5);const s=SERIES.find(x=>x.id===(inv[k]||k));const q=s?QUIZZES.find(z=>z.id===s.quiz):QUIZZES.find(z=>z.id===k);if(q){start(q);return}}
+  const s=SERIES.find(x=>x.id===(inv[h]||h));if(s){serie(s);return}
+  if(h==='quiz'){home();return}if(h==='series'){series();return}if(h==='lexique'){lexique();return}if(h==='question'){ask2();return}
+  accueil()})();
 </script>
 
 </body>

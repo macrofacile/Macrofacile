@@ -114,3 +114,9 @@ Fiche de référence pour continuer le projet dans une nouvelle conversation.
 ## Remplissage des slides
 
 - Pas de grands espaces vides : espacer les blocs (gap ~45-70px) et agrandir les dessins pour remplir la slide, sans que ça paraisse compressé. Vérifier que le dernier bloc ne touche pas le logo/pastille du bas.
+
+
+## Liens directs du site
+
+- Série : macrofacile.fr/#pib, #demande, #monnaie, #croissance, #banques, #salaires, #inflation, #pays-riches (nouveau thème : ajouter son slug dans SLUG).
+- Quiz : macrofacile.fr/#quiz-<slug>. Mettre le lien de la série dans les légendes Insta.
