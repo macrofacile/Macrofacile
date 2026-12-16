@@ -939,8 +939,10 @@ const ICO={
 function motDuJour(){const az=(a,b)=>a.w.localeCompare(b.w,'fr');const d=new Date();const day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return LEXIQUE.slice().sort(az)[(day*7)%LEXIQUE.length]}
 
 const ACTU=[
- {date:'27 nov. 2026',num:'2,9 %',titre:'Les prix montent moins vite',theme:'inflation',src:'https://www.insee.fr/fr/statistiques/9161375',
-  l:['En novembre, les prix ont augmenté de 2,9 % en un an (3,4 % en octobre)','Surtout parce que l’énergie augmente moins vite','C’est encore au-dessus de l’objectif de 2 % de la BCE']},
+ {date:'Jeudi 17 déc.',num:'2,75 % ?',titre:'La BCE devrait monter ses taux',theme:'croissance',src:'https://global.morningstar.com/fr/economie/dcision-de-la-bce-sur-les-taux-dintrt-quoi-devez-vous-vous-attendre-le-17-dcembre',
+  l:['Jeudi, la BCE annonce sa décision : les économistes attendent une hausse de 2,50 % à 2,75 %','Ce serait la 3e hausse cette année, pour freiner les prix','Taux plus hauts → crédits plus chers → on emprunte et on achète moins']},
+ {date:'11 déc. 2026',num:'2,8 %',titre:'Les prix montent moins vite',theme:'inflation',src:'https://www.insee.fr/fr/statistiques/9162928',
+  l:['En novembre, les prix ont augmenté de 2,8 % en un an (3,4 % en octobre)','L’essence et le gazole augmentent moins vite… mais le gaz a pris 31 % en un an','C’est encore au-dessus de l’objectif de 2 % de la BCE']},
  {date:'10 nov. 2026',num:'8,2 %',titre:'Le chômage se stabilise',theme:'salaires',src:'https://www.insee.fr/fr/statistiques/9118603',
   l:['8,2 % des gens qui veulent travailler cherchent un emploi (8,3 % avant)','Ça fait 2,63 millions de chômeurs','C’est quand même plus qu’il y a un an (7,8 %)']},
  {date:'Été 2026',num:'−0,2 %',titre:'Le PIB recule',theme:'pib',src:'https://fr.euronews.com/2026/11/27/france-linflation-ralentit-a-29-en-novembre-grace-a-la-forte-baisse-des-prix-de-lenergie',
