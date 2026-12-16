@@ -19,6 +19,7 @@ TITLES = {
  'salaires': 'Les salaires expliqués simplement',
  'inflation': 'L’inflation expliquée simplement',
  'paysriches': 'Pourquoi certains pays sont riches ? Explication simple',
+ 'progres': 'Le progrès technique expliqué simplement',
 }
 SERIES = D['SERIES']; SLUG = D['SLUG']; SCOL = D['SCOL']; LT = D['LEXTHEME']
 LEX = D['LEXIQUE']; QZ = {q['id']: q for q in D['Q']}
