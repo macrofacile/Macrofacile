@@ -618,6 +618,10 @@ html,body{overflow-x:clip}
 
 /* titres longs : retour à la ligne au lieu d’être coupés */
 .dth b,.scv .ct{white-space:normal!important;text-align:center;line-height:1.05;overflow:visible!important}
+
+/* lexique : filtre par lettre */
+.lazb.on{background:#121212!important;color:#FFD166!important}
+.lall{all:unset;cursor:pointer;display:inline-block;margin:4px 0 14px;background:#fff;border:2px solid var(--edge);border-radius:999px;padding:6px 14px 8px;font-weight:600;font-size:15px;box-shadow:0 3px 0 var(--edge)}
 </style>
 </head>
 <body>
@@ -1169,11 +1173,11 @@ function lexique(){
   const count=el('p',{class:'count'});
   const letters=el('nav',{class:'laz','aria-label':'Aller à une lettre'});
   const list=el('div',{class:'llist'});
-  const L1=w=>norm(w)[0].toUpperCase();
+  const L1=w=>norm(w)[0].toUpperCase();let sel='';
   const have=new Set(LEXIQUE.map(x=>L1(x.w)));
   'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l=>{
     const b=el('button',{class:'lazb'+(have.has(l)?'':' off'),type:'button'},l);if(!have.has(l))b.disabled=true;
-    if(have.has(l))b.addEventListener('click',()=>{input.value='';render();const tg=document.getElementById('lt-'+l);if(tg){const y=tg.getBoundingClientRect().top+window.scrollY-16;window.scrollTo({top:y,behavior:'smooth'})}});
+    if(have.has(l))b.addEventListener('click',()=>{input.value='';sel=(sel===l?'':l);render();if(sel){const y=list.getBoundingClientRect().top+window.scrollY-90;if(window.scrollY>y)window.scrollTo({top:y,behavior:'smooth'})}});
     letters.append(b)});
   function fiche(x){
     const th=LEXTHEME[x.w],sr=th?SERIES.find(s=>s.id===th):null;
@@ -1183,10 +1187,13 @@ function lexique(){
   }
   function render(){
     const t=norm(input.value.trim());
-    const first=LEXIQUE.filter(x=>!t||norm(x.w).startsWith(t)).sort(az);
+    if(t)sel='';
+    [...letters.children].forEach(b=>b.classList.toggle('on',b.textContent===sel));
+    const first=LEXIQUE.filter(x=>(!t||norm(x.w).startsWith(t))&&(!sel||L1(x.w)===sel)).sort(az);
     const others=t?LEXIQUE.filter(x=>!norm(x.w).startsWith(t)&&(norm(x.w).includes(t)||norm(x.def).includes(t))).sort(az):[];
     const f=first.concat(others);
-    count.textContent=f.length+(f.length>1?' mots':' mot'); list.innerHTML='';
+    count.textContent=f.length+(f.length>1?' mots':' mot')+(sel?' en '+sel:''); list.innerHTML='';
+    if(sel){const all=el('button',{class:'lall',type:'button'},'← Voir tous les mots');all.addEventListener('click',()=>{sel='';render()});list.append(all)}
     letters.style.display=t?'none':'';if(typeof hint!=='undefined')hint.style.display=t?'none':'';
     if(!f.length){list.append(el('p',{class:'empty'},'Pas encore ce mot dans le lexique. Il arrive bientôt !'));return}
     let last='';
