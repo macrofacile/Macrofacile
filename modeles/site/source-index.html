@@ -597,7 +597,9 @@ html,body{overflow-x:clip}
 @media (hover:hover){.snext:hover{transform:translate(-2px,-3px)}}
 
 /* titres longs : retour à la ligne au lieu d’être coupés */
-.dth b,.scv .ct{white-space:normal!important;text-align:center;line-height:1.05;overflow:visible!important}
+.dth b,.scv .ct,.qbig .qt{white-space:nowrap!important}
+.dth b{padding:3px 5px 5px!important}
+.dth{min-width:132px!important}
 
 /* lexique : filtre par lettre */
 .lazb.on{background:#121212!important;color:#FFD166!important}
@@ -916,8 +918,8 @@ const ICO={
 function motDuJour(){const az=(a,b)=>a.w.localeCompare(b.w,'fr');const d=new Date();const day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return LEXIQUE.slice().sort(az)[(day*7)%LEXIQUE.length]}
 
 const ACTU=[
- {date:'Jeudi 17 déc.',num:'2,75 % ?',titre:'La BCE devrait monter ses taux',theme:'croissance',src:'https://global.morningstar.com/fr/economie/dcision-de-la-bce-sur-les-taux-dintrt-quoi-devez-vous-vous-attendre-le-17-dcembre',
-  l:['Jeudi, la BCE annonce sa décision : les économistes attendent une hausse de 2,50 % à 2,75 %','Ce serait la 3e hausse cette année, pour freiner les prix','Taux plus hauts → crédits plus chers → on emprunte et on achète moins']},
+ {date:'17 déc. 2026',num:'2,75 %',titre:'La BCE monte ses taux',theme:'croissance',src:'https://www.abcbourse.com/marches/la-bce-releve-ses-taux-directeurs-pour-la-troisieme-fois-en-2026_707822',
+  l:['La BCE a relevé son taux de dépôt de 2,50 % à 2,75 %','C’est la 3e hausse cette année, pour freiner les prix (énergie surtout)','Taux plus hauts → crédits plus chers → on emprunte et on achète moins']},
  {date:'11 déc. 2026',num:'2,8 %',titre:'Les prix montent moins vite',theme:'inflation',src:'https://www.insee.fr/fr/statistiques/9162928',
   l:['En novembre, les prix ont augmenté de 2,8 % en un an (3,4 % en octobre)','L’essence et le gazole augmentent moins vite… mais le gaz a pris 31 % en un an','C’est encore au-dessus de l’objectif de 2 % de la BCE']},
  {date:'10 nov. 2026',num:'8,2 %',titre:'Le chômage se stabilise',theme:'salaires',src:'https://www.insee.fr/fr/statistiques/9118603',
@@ -1198,4 +1200,10 @@ actuBtn.addEventListener('click',actu);
   const s=SERIES.find(x=>x.id===(inv[h]||h));if(s){serie(s);return}
   if(h==='niveau'){startNiveau();return}if(h==='actu'){actu();return}if(h==='quiz'){home();return}if(h==='series'){series();return}if(h==='lexique'){lexique();return}if(h==='question'){ask2();return}
   accueil()})();
+</script>
+<script>
+(function(){function fit(e){if(!e.isConnected||!e.parentElement)return;e.style.fontSize='';const P=e.parentElement,cs=getComputedStyle(P),av=P.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-6;if(av<=0)return;let f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth+2>av&&f>7&&n++<40){f-=.5;e.style.fontSize=f+'px'}}
+function all(){document.querySelectorAll('.dth b,.scv .ct,.qbig .qt').forEach(fit)}
+let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(all,30)}).observe(document.body,{childList:true,subtree:true});
+addEventListener('resize',all);if(document.fonts)document.fonts.ready.then(all);addEventListener('load',all);setTimeout(all,300)})();
 </script>
