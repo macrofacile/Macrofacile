@@ -1202,8 +1202,8 @@ actuBtn.addEventListener('click',actu);
   accueil()})();
 </script>
 <script>
-(function(){function fit(e){if(!e.isConnected||!e.parentElement)return;e.style.fontSize='';const P=e.parentElement,cs=getComputedStyle(P),av=P.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-6;if(av<=0)return;let f=parseFloat(getComputedStyle(e).fontSize),n=0;while(e.scrollWidth+2>av&&f>7&&n++<40){f-=.5;e.style.fontSize=f+'px'}}
+(function(){function fit(e){if(!e.isConnected||!e.parentElement)return;e.style.fontSize='';const P=e.parentElement,cs=getComputedStyle(P),av=P.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-6;if(av<=0)return;let f=parseFloat(getComputedStyle(e).fontSize),n=0;while((e.scrollWidth+2>av||e.scrollWidth>e.clientWidth+1)&&f>7&&n++<40){f-=.5;e.style.fontSize=f+'px'}}
 function all(){document.querySelectorAll('.dth b,.scv .ct,.qbig .qt').forEach(fit)}
 let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(all,30)}).observe(document.body,{childList:true,subtree:true});
-addEventListener('resize',all);if(document.fonts)document.fonts.ready.then(all);addEventListener('load',all);setTimeout(all,300)})();
+addEventListener('resize',all);if(document.fonts){document.fonts.ready.then(all);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',all)}setTimeout(all,1500);addEventListener('load',all);setTimeout(all,300)})();
 </script>
