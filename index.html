@@ -977,14 +977,18 @@ const ICO={
 function motDuJour(){const az=(a,b)=>a.w.localeCompare(b.w,'fr');const d=new Date();const day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);return LEXIQUE.slice().sort(az)[(day*7)%LEXIQUE.length]}
 
 const ACTU=[
+ {date:'18 déc. 2026',num:'5 %',titre:'Le budget 2027 est adopté',theme:'demande',src:'https://www.touteleurope.eu/vie-politique-des-etats-membres/les-budgets-2027-de-l-etat-et-de-la-securite-sociale-definitivement-adoptes/',
+  l:['Le Parlement a adopté le budget de l’État et celui de la Sécurité sociale pour 2027','Objectif : ramener le déficit public à 5 % du PIB, contre 5,4 % en 2026','Moins de déficit → l’État devra moins emprunter']},
+ {date:'18 déc. 2026',num:'119,6 %',titre:'La dette publique grimpe encore',theme:'marches',src:'https://www.mediaterranee.com/1852026-la-dette-publique-atteint-1196-du-pib-26-points-de-plus-en-un.html',
+  l:['La dette publique atteint 3 631 milliards d’euros fin septembre (Insee)','C’est 119,6 % du PIB : plus que tout ce que la France produit en un an','Elle a augmenté de 37 milliards en seulement 3 mois']},
  {date:'17 déc. 2026',num:'2,75 %',titre:'La BCE monte ses taux',theme:'croissance',src:'https://www.abcbourse.com/marches/la-bce-releve-ses-taux-directeurs-pour-la-troisieme-fois-en-2026_707822',
   l:['La BCE a relevé son taux de dépôt de 2,50 % à 2,75 %','C’est la 3e hausse cette année, pour freiner les prix (énergie surtout)','Taux plus hauts → crédits plus chers → on emprunte et on achète moins']},
+ {date:'16 déc. 2026',num:'0,2 %',titre:'Une croissance très faible en 2026',theme:'croissance',src:'https://www.cbnews.fr/etudes/insee-prevoit-morosite-persistante-debut-2027',
+  l:['L’Insee prévoit seulement +0,2 % de croissance pour toute l’année 2026','Après un recul cet été, l’activité repartirait un peu en fin d’année (+0,3 %)','Début 2027, elle resterait très lente : +0,1 % par trimestre']},
  {date:'11 déc. 2026',num:'2,8 %',titre:'Les prix montent moins vite',theme:'inflation',src:'https://www.insee.fr/fr/statistiques/9162928',
   l:['En novembre, les prix ont augmenté de 2,8 % en un an (3,4 % en octobre)','L’essence et le gazole augmentent moins vite… mais le gaz a pris 31 % en un an','C’est encore au-dessus de l’objectif de 2 % de la BCE']},
  {date:'10 nov. 2026',num:'8,2 %',titre:'Le chômage se stabilise',theme:'salaires',src:'https://www.insee.fr/fr/statistiques/9118603',
-  l:['8,2 % des gens qui veulent travailler cherchent un emploi (8,3 % avant)','Ça fait 2,63 millions de chômeurs','C’est quand même plus qu’il y a un an (7,8 %)']},
- {date:'Été 2026',num:'−0,2 %',titre:'Le PIB recule',theme:'pib',src:'https://fr.euronews.com/2026/11/27/france-linflation-ralentit-a-29-en-novembre-grace-a-la-forte-baisse-des-prix-de-lenergie',
-  l:['De juillet à septembre, la France a produit un peu moins qu’au trimestre d’avant','Moins de production → moins de revenus distribués','Si ça recule 2 trimestres de suite, on parle souvent de récession']}
+  l:['8,2 % des gens qui veulent travailler cherchent un emploi (8,3 % avant)','Ça fait 2,63 millions de chômeurs','C’est quand même plus qu’il y a un an (7,8 %)']}
 ];
 const NIVEAU={id:'niveau',title:'Teste ton niveau',color:'violet',niveau:true,questions:[
  {s:'pib',q:'Le PIB, c’est quoi ?',o:['Tout ce qu’un pays produit en un an','L’argent que l’État a en banque','Le total de la dette du pays','Le nombre d’entreprises du pays'],a:0,e:'Le PIB additionne tout ce qui est produit dans le pays en un an.'},
