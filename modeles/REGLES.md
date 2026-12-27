@@ -120,3 +120,8 @@ Fiche de référence pour continuer le projet dans une nouvelle conversation.
 
 - Série : macrofacile.fr/#pib, #demande, #monnaie, #croissance, #banques, #salaires, #inflation, #pays-riches (nouveau thème : ajouter son slug dans SLUG).
 - Quiz : macrofacile.fr/#quiz-<slug>. Mettre le lien de la série dans les légendes Insta.
+
+## Réels (déc. 2026)
+- Toujours repartir du dernier modèle dans modeles/reel/<thème>/ (reel4.py + film2.js + music*.py + prof.png d'origine), ne jamais redessiner le prof.
+- Une phrase complète par écran, ~7,5 s par écran, illustrations dans une carte, animées, dessins variés d'un thème à l'autre.
+- Musique nouvelle à chaque fois : douce mais entraînante, pas de folk.

@@ -22,6 +22,7 @@ TITLES = {
  'progres': 'Le progrès technique expliqué simplement',
  'iaemploi': 'L’IA va-t-elle voler nos emplois ? Explication simple',
  'marches': 'Les marchés financiers expliqués simplement',
+ 'epargne': 'Dépenser ou épargner : ce qui décide nos dépenses, expliqué simplement',
 }
 SERIES = D['SERIES']; SLUG = D['SLUG']; SCOL = D['SCOL']; LT = D['LEXTHEME']
 LEX = D['LEXIQUE']; QZ = {q['id']: q for q in D['Q']}
